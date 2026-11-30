@@ -30,6 +30,36 @@ function createInventory(ctx){
   ctx.toast(ctx.itemDefs[it].name+'を入手');
  }
 
+ function useSelected(){
+  const selected=ctx.getSelected();
+  const inventory=ctx.getInventory();
+
+  if(selected<0||!inventory[selected]){
+   ctx.toast('アイテムを選択してください');
+   return;
+  }
+
+  const it=inventory[selected];
+
+  if(it==='food'){
+   ctx.setFood(Math.min(100,ctx.getFood()+20));
+   inventory[selected]=null;
+  }
+  else if(it==='water'){
+   ctx.setWater(Math.min(100,ctx.getWater()+20));
+   inventory[selected]=null;
+  }
+  else if(it.startsWith('part')){
+   ctx.toast('この部品は防災センターで使用します');
+   return;
+  }
+  else return;
+
+  ctx.setSelected(-1);
+  ctx.updateHud();
+  openInventory();
+ }
+
  function openInventory(){
   ctx.setPaused(true);
 
