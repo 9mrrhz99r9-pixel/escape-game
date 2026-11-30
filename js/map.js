@@ -186,6 +186,20 @@ function initMaps(floors){
  addObject(floors[0],12,8,'terminal');
 }
 
+function nearest(list,x,y,max=1.5){
+ let best=null,dist=max;
+
+ for(const o of list){
+  let d=Math.abs(o.x-x)+Math.abs(o.y-y);
+  if(d<=dist){
+   dist=d;
+   best=o;
+  }
+ }
+
+ return best;
+}
+
 window.GameMap={
  makeFloor,
  walkable,
