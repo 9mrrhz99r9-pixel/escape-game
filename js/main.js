@@ -174,11 +174,34 @@ function draw(){
  f.objects.forEach(o=>{let px=o.x*TILE-ox+8,py=o.y*TILE-oy+8;ctx.fillStyle=o.type==='terminal'?'#d6a85f':'#9cabb0';ctx.fillRect(px,py,16,16);ctx.fillStyle='#23343b';ctx.fillRect(px+4,py+4,8,8)});
  f.lockers.forEach(o=>{ctx.fillStyle='#54717b';ctx.fillRect(o.x*TILE-ox+4,o.y*TILE-oy+2,24,28)});
  f.stairs.forEach(o=>{ctx.fillStyle='#c6a86e';ctx.fillRect(o.x*TILE-ox+4,o.y*TILE-oy+4,24,24);ctx.fillStyle='#18242a';ctx.font='10px sans-serif';ctx.fillText('⇅',o.x*TILE-ox+9,o.y*TILE-oy+19)});
- enemies.filter(e=>e.floor===currentFloor).forEach(e=>{if(!paused){e.renderX+=(e.x-e.renderX)*.18;e.renderY+=(e.y-e.renderY)*.18;}ctx.fillStyle='#a34d55';
- if(!hidden){ctx.fillStyle='#8bd3c7';ctx.beginPath();ctx.arc(renderPlayerX*TILE-ox+16,renderPlayerY*TILE-oy+16,10,0,Math.PI*2);ctx.fill();let d=dirs[player.dir];ctx.strokeStyle='#14262c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(renderPlayerX*TILE-ox+16,renderPlayerY*TILE-oy+16);ctx.lineTo(renderPlayerX*TILE-ox+16+d.x*9,renderPlayerY*TILE-oy+16+d.y*9);ctx.stroke()}
- // entrance and terminal prompts
- if(currentFloor===1){ctx.fillStyle=systemOn?'#8bd3c7':'#8a9ba0';ctx.fillRect(exitPos.x*TILE-ox,exitPos.y*TILE-oy,32,8)}
- requestAnimationFrame(draw)
+ enemies.filter(e=>e.floor===currentFloor).forEach(e=>{
+ if(!paused){
+  e.renderX+=(e.x-e.renderX)*.18;
+  e.renderY+=(e.y-e.renderY)*.18;
+ }
+ ctx.fillStyle='#a34d55';
+});
+
+if(!hidden){
+ ctx.fillStyle='#8bd3c7';
+ ctx.beginPath();
+ ctx.arc(renderPlayerX*TILE-ox+16,renderPlayerY*TILE-oy+16,10,0,Math.PI*2);
+ ctx.fill();
+ let d=dirs[player.dir];
+ ctx.strokeStyle='#14262c';
+ ctx.lineWidth=3;
+ ctx.beginPath();
+ ctx.moveTo(renderPlayerX*TILE-ox+16,renderPlayerY*TILE-oy+16);
+ ctx.lineTo(renderPlayerX*TILE-ox+16+d.x*9,renderPlayerY*TILE-oy+16+d.y*9);
+ ctx.stroke();
+}
+
+if(currentFloor===1){
+ ctx.fillStyle=systemOn?'#8bd3c7':'#8a9ba0';
+ ctx.fillRect(exitPos.x*TILE-ox,exitPos.y*TILE-oy,32,8);
+}
+
+requestAnimationFrame(draw);
 }
 let pointer=null;
 canvas.addEventListener('pointerdown',e=>{if(!running||paused)return;pointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
