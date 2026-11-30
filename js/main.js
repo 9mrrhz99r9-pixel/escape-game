@@ -179,7 +179,16 @@ function draw(){
   e.renderX+=(e.x-e.renderX)*.18;
   e.renderY+=(e.y-e.renderY)*.18;
  }
- ctx.fillStyle='#a34d55';
+  ctx.fillStyle='#a34d55';
+ ctx.beginPath();
+ ctx.arc(
+  e.renderX*TILE-ox+16,
+  e.renderY*TILE-oy+16,
+  12,
+  0,
+  Math.PI*2
+ );
+ ctx.fill();
 });
 
 if(!hidden){
