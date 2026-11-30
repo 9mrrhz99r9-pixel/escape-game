@@ -86,11 +86,24 @@ function enemyStep(e, state){
   }
 
  }else if(e.mode==='return'){
-  let target=f.patrol[e.patrolIndex];
-  e.path=bfs(f,e,target);
+  if(e.floor!==e.homeFloor){
+   const info=getEnemyStairInfo(e.floor,e.homeFloor,floors);
+   e.path=bfs(f,e,info.target);
 
-  if(e.x===target.x&&e.y===target.y)
-   e.mode='patrol';
+   if(e.x===info.target.x&&e.y===info.target.y){
+    e.floor=info.nextFloor;
+    e.x=info.destination.x;
+    e.y=info.destination.y;
+    e.path=[];
+    f=floors[e.floor];
+   }
+  }else{
+   let target=f.patrol[e.patrolIndex];
+   e.path=bfs(f,e,target);
+
+   if(e.x===target.x&&e.y===target.y)
+    e.mode='patrol';
+  }
  }
 
  if(e.path&&e.path.length>1){
