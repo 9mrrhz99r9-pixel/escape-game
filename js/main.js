@@ -23,8 +23,6 @@ let currentFloor=1,player={x:4,y:4,dir:1,step:0},enemies=[],running=false,paused
 let food=100,water=100,gameSeconds=0,selected=-1,inventory=Array(5).fill(null),storage=[Array(16).fill(null),Array(16).fill(null),Array(16).fill(null)];
 let spawnSet=0,systemOn=false,exitPos={x:3,y:15},lastTick=0,moveAccum=0,moveDir=null,toastTimer=null,nearObj=null,nearLocker=null,nearStair=null;
 let renderPlayerX=4,renderPlayerY=4;
-function walkable(f,x,y){return x>=0&&y>=0&&x<f.w&&y<f.h&&f.a[y][x]!==1&&f.a[y][x]!==2}
-function addObject(f,x,y,type='shelf'){if(walkable(f,x,y))f.objects.push({x,y,type,checked:false,item:null})}
 function initMaps(){
  floors[0]=makeFloor(24,18,0);
  floors[1]=makeFloor(40,32,1);floors[2]=makeFloor(40,32,2);floors[3]=makeFloor(40,32,3);
