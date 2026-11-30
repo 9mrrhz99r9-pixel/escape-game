@@ -28,7 +28,7 @@ let food=100,water=100,gameSeconds=0,selected=-1,inventory=Array(5).fill(null),s
 let spawnSet=0,systemOn=false,exitPos={x:3,y:15},lastTick=0,moveAccum=0,moveDir=null,toastTimer=null,nearObj=null,nearLocker=null,nearStair=null;
 let renderPlayerX=4,renderPlayerY=4;
 
-initMaps();
+initMaps(floors);
 
 function resetGame(){
  currentFloor=1;food=100;water=100;gameSeconds=0;inventory=Array(5).fill(null);storage=storage.map(()=>Array(16).fill(null));selected=-1;systemOn=false;hidden=false;paused=false;
