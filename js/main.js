@@ -49,7 +49,10 @@ for(let i=0;i<4;i++){
  if(pick)pick.item='part'+i;
 }
  // Food and water: total 20-30, 10-20 each
- let total=20+Math.floor(Math.random()*11),fc=10+Math.floor(Math.random()*11);fc=Math.max(10,Math.min(20,fc,total-10));let wc=total-fc;
+let total=20+Math.floor(Math.random()*11);
+replenishFoodCount=10+Math.floor(Math.random()*11);
+replenishFoodCount=Math.max(10,Math.min(20,replenishFoodCount,total-10));
+replenishWaterCount=total-replenishFoodCount;
  const all=[];for(let l=1;l<=3;l++)floors[l].objects.forEach(o=>all.push(o));
  const available=all.filter(o=>!o.item);
  available.sort(()=>Math.random()-.5);
