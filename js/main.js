@@ -127,6 +127,12 @@ const inventoryUI=window.GameInventory.createInventory({
  getNearObj:()=>nearObj,
  toast,
 
+ getFood:()=>food,
+ getWater:()=>water,
+ setFood:value=>{food=value},
+ setWater:value=>{water=value},
+ updateHud,
+
  setSelected:value=>{selected=value},
  setPaused:value=>{paused=value},
 
