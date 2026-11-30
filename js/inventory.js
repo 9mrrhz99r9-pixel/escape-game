@@ -2,6 +2,33 @@
 'use strict';
 
 function createInventory(ctx){
+  
+   function investigate(){
+  const nearObj=ctx.getNearObj();
+  if(!nearObj)return;
+
+  if(!nearObj.checked){
+   nearObj.checked=true;
+  }
+
+  if(!nearObj.item){
+   ctx.toast('何も見つからなかった');
+   return;
+  }
+
+  const inventory=ctx.getInventory();
+  const empty=inventory.indexOf(null);
+
+  if(empty<0){
+   ctx.toast('所持品がいっぱいです');
+   return;
+  }
+
+  const it=nearObj.item;
+  inventory[empty]=it;
+  nearObj.item=null;
+  ctx.toast(ctx.itemDefs[it].name+'を入手');
+ }
 
  function openInventory(){
   ctx.setPaused(true);
