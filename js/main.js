@@ -50,8 +50,10 @@ function resetGame(){
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2200)}
 function getFloor(){return floors[currentFloor]}
 function nearby(){
- const f=getFloor();nearObj=nearest(f.objects,1.5);nearLocker=nearest(f.lockers,1.2);
- nearStair=nearest(f.stairs,1.5);
+ const f=getFloor();
+nearObj=nearest(f.objects,player.x,player.y,1.5);
+nearLocker=nearest(f.lockers,player.x,player.y,1.2);
+nearStair=nearest(f.stairs,player.x,player.y,1.5);
  $('investigateBtn').disabled=!nearObj;
  $('hideBtn').disabled=!nearLocker||hidden;
  $('floorBtn').disabled=!nearStair||hidden;
