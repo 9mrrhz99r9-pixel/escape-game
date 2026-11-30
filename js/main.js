@@ -58,7 +58,7 @@ nearStair=nearest(f.stairs,player.x,player.y,1.5);
  $('hideBtn').disabled=!nearLocker||hidden;
  $('floorBtn').disabled=!nearStair||hidden;
  $('pickupBtn').disabled=true;
- $('useBtn').disabled=selected<0||!inventory[selected];
+ $('useBtn').disabled=!(currentFloor===0&&nearObj?.type==='terminal')&&(selected<0||!inventory[selected]);
 }
 function setFloor(level){
  currentFloor=level;player.floor=level;const f=getFloor();const st=f.stairs[0];player.x=st.x;player.y=st.y+1;player.step=0;renderPlayerX=player.x;renderPlayerY=player.y;toast(level===0?'B1 防災センター':floorNames[level]+'へ移動');nearby();
