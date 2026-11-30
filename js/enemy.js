@@ -1,0 +1,68 @@
+
+(()=>{
+'use strict';
+
+function enemyStep(e, state){
+ const {
+  floors,
+  currentFloor,
+  hidden,
+  player,
+  canSee,
+  bfs,
+  dirs,
+  gameOver
+ } = state;
+
+ const f=floors[e.floor];
+ if(!f)return;
+
+ const sees=currentFloor===e.floor&&!hidden&&canSee(e,player,f);
+
+ if(sees){
+  e.mode='chase';
+  e.lost=0;
+  e.target={x:player.x,y:player.y};
+ }else if(e.mode==='chase'){
+  e.lost+=.3;
+  if(e.lost>=2){
+   e.mode='return';
+   e.target=f.patrol[e.patrolIndex];
+  }
+ }
+
+ if(e.mode==='patrol'){
+  let target=f.patrol[e.patrolIndex];
+  if(e.x===target.x&&e.y===target.y)
+   e.patrolIndex=(e.patrolIndex+1)%f.patrol.length;
+
+  target=f.patrol[e.patrolIndex];
+  e.path=bfs(f,e,target);
+
+ }else if(e.mode==='chase'){
+  if(currentFloor===e.floor)
+   e.path=bfs(f,e,player);
+
+ }else if(e.mode==='return'){
+  let target=f.patrol[e.patrolIndex];
+  e.path=bfs(f,e,target);
+
+  if(e.x===target.x&&e.y===target.y)
+   e.mode='patrol';
+ }
+
+ if(e.path&&e.path.length>1){
+  let n=e.path[1];
+  e.dir=dirs.findIndex(d=>d.x===n.x-e.x&&d.y===n.y-e.y);
+  e.x=n.x;
+  e.y=n.y;
+ }
+
+ if(currentFloor===e.floor&&e.x===player.x&&e.y===player.y){
+  gameOver('怪異に捕まりました');
+ }
+}
+
+window.GameEnemy={enemyStep};
+
+})();
