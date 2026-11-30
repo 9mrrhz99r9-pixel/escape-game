@@ -124,6 +124,23 @@ function bfs(f,start,goal){
  return path.reverse();
 }
 
+function canSee(e,p,f){
+ const dx=p.x-e.x,dy=p.y-e.y,dist=Math.hypot(dx,dy);
+ if(dist>8||dist===0)return false;
+
+ const d=dirs[e.dir]||dirs[2];
+ const dot=(dx*d.x+dy*d.y)/dist;
+ if(dot<Math.cos(Math.PI/3))return false;
+
+ let steps=Math.ceil(dist*2);
+ for(let i=1;i<steps;i++){
+  let x=Math.round(e.x+dx*i/steps);
+  let y=Math.round(e.y+dy*i/steps);
+  if(f.a[y]?.[x]===1||f.a[y]?.[x]===2)return false;
+ }
+ return true;
+}
+
 window.GameMap={
  makeFloor,
  walkable,
