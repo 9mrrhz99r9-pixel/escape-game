@@ -100,11 +100,11 @@ enemies.forEach(e=>{e.move+=dt;if(e.move>=.30){e.move=0;enemyStep(e)}});
  nearby();updateHud();
 }
 function replenish(){
- const objects=[];for(let l=1;l<=3;l++)floors[l].objects.forEach(o=>objects.push(o));
- const foodCount=replenishFoodCount,waterCount=replenishWaterCount;
- const shuffled=objects.slice().sort(()=>Math.random()-.5);
- for(let i=0;i<foodCount;i++){const o=shuffled[i%shuffled.length];if(o){if(!o.item)o.item='food';else{const empty=shuffled.find(x=>!x.item);if(empty)empty.item='food'}}}
- for(let i=0;i<waterCount;i++){const o=shuffled[(foodCount+i)%shuffled.length];if(o){if(!o.item)o.item='water';else{const empty=shuffled.find(x=>!x.item);if(empty)empty.item='water'}}}
+ window.GameItems.replenish(
+  floors,
+  replenishFoodCount,
+  replenishWaterCount
+ );
 }
 function updateHud(){
  $('floor').textContent=floorNames[currentFloor];$('foodFill').style.width=food+'%';$('waterFill').style.width=water+'%';
