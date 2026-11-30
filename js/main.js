@@ -117,6 +117,24 @@ function formatTime(s){return `${Math.floor(s/60)}分${Math.floor(s%60)}秒`}
 function bindEnd(){$('toTitle').onclick=()=>{hidePanel();$('titleScreen').style.display='flex'};$('retry').onclick=resetGame}
 function showPanel(title,body){paused=true;const p=$('panel');p.innerHTML=`<div class="panelbox"><h2>${title}</h2>${body}</div>`;p.classList.add('show')}
 function hidePanel(){$('panel').classList.remove('show')}
+const inventoryUI=window.GameInventory.createInventory({
+ $,
+ itemDefs,
+
+ getInventory:()=>inventory,
+ getStorage:()=>storage,
+ getSelected:()=>selected,
+
+ setSelected:value=>{selected=value},
+ setPaused:value=>{paused=value},
+
+ hidePanel,
+ onUse:useSelected,
+ onDrop:dropSelected
+});
+
+const openInventory=inventoryUI.openInventory;
+const openStorage=inventoryUI.openStorage;
 function pause(){if(!running)return;paused=true;showPanel('PAUSE',`<button class="big" id="resume">再開</button><button class="big" id="invFromPause">所持品</button><button class="big" id="backTitle">タイトルへ戻る</button>`);$('resume').onclick=()=>{hidePanel();paused=false};$('invFromPause').onclick=openInventory;$('backTitle').onclick=()=>{running=false;hidePanel();$('titleScreen').style.display='flex'}}
 function investigate(){if(!nearObj)return;const o=nearObj;if(!o.checked){o.checked=true}if(!o.item){toast('何も見つからなかった');return}let empty=inventory.indexOf(null);if(empty<0){toast('所持品がいっぱいです');return}const it=o.item;inventory[empty]=it;o.item=null;toast(itemDefs[it].name+'を入手');}
 function useSelected(){
