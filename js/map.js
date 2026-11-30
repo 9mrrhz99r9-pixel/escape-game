@@ -207,6 +207,7 @@ window.GameMap={
  bfs,
  canSee,
  initMaps
+ nearest
 };
 
 })();
