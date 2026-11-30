@@ -36,28 +36,9 @@ function resetGame(){
  spawnSet=Math.floor(Math.random()*spawnPatterns.length);let sp=spawnPatterns[spawnSet];player={x:sp.p[0],y:sp.p[1],dir:1,step:0,floor:1};renderPlayerX=player.x;renderPlayerY=player.y;
  enemies=[];
  for(let l=1;l<=3;l++){let pos=sp.e[l-1];enemies.push({floor:l,homeFloor:l,x:pos[0],y:pos[1],renderX:pos[0],renderY:pos[1],dir:2,mode:'patrol',lost:0,routeIndex:0,move:0,path:[],target:null,patrolIndex:0})}
- // Reset discoveries, randomly place four unique parts
- Object.values(floors).forEach(f=>f.objects.forEach(o=>{o.checked=false;o.item=null}));
- const candidates=[];
-for(let l=1;l<=3;l++){
- floors[l].objects.forEach(o=>candidates.push(o));
-}
-
-for(let i=0;i<4;i++){
- const index=Math.floor(Math.random()*candidates.length);
- const pick=candidates.splice(index,1)[0];
- if(pick)pick.item='part'+i;
-}
- // Food and water: total 20-30, 10-20 each
-let total=20+Math.floor(Math.random()*11);
-replenishFoodCount=10+Math.floor(Math.random()*11);
-replenishFoodCount=Math.max(10,Math.min(20,replenishFoodCount,total-10));
-replenishWaterCount=total-replenishFoodCount;
- const all=[];for(let l=1;l<=3;l++)floors[l].objects.forEach(o=>all.push(o));
- const available=all.filter(o=>!o.item);
- available.sort(()=>Math.random()-.5);
- available.slice(0,replenishFoodCount).forEach(o=>{o.item='food'});
- available.slice(replenishFoodCount,replenishFoodCount+replenishWaterCount).forEach(o=>{o.item='water'});
+ const itemCounts=window.GameItems.initializeItems(floors);
+replenishFoodCount=itemCounts.foodCount;
+replenishWaterCount=itemCounts.waterCount;
  lastTick=performance.now();running=true;hidePanel();$('titleScreen').style.display='none';toast('AM 8:00 — モール内で脱出に必要な物資を探そう');
 }
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2200)}
