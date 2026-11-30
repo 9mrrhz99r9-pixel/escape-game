@@ -4,43 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>ESCAPE - Prototype</title>
-<style>
-:root{color-scheme:dark;--ui:#17222b;--line:#6d8794;--accent:#8bd3c7;--warn:#e4b66b}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#10171c;color:#eaf1f2;font-family:system-ui,-apple-system,sans-serif;touch-action:none}
-#game{position:fixed;inset:0;display:flex;flex-direction:column;background:#10171c}
-#top{height:42px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;background:#17232b;border-bottom:1px solid #40535d;z-index:3}
-#floor{font-weight:800;letter-spacing:.08em}
-#pause{border:1px solid #718893;background:#263943;color:white;border-radius:8px;padding:5px 12px;font-size:14px}
-#view{position:relative;flex:1;min-height:0;overflow:hidden}
-canvas{display:block;width:100%;height:100%;touch-action:none}
-#hud{position:absolute;right:9px;bottom:9px;width:126px;padding:8px;background:#111cdaee;background:#111cda00;background:rgba(14,25,32,.9);border:1px solid #657d88;border-radius:10px;pointer-events:none;font-size:12px}
-.meter{height:8px;background:#39474e;border-radius:6px;overflow:hidden;margin:3px 0 7px}
-.fill{height:100%;width:100%;background:#86c99a}
-#waterFill{background:#76bde0}
-#clock{font-weight:800;text-align:right;font-size:14px;margin-top:5px}
-#controls{position:absolute;left:8px;bottom:8px;display:grid;grid-template-columns:repeat(2,minmax(76px,auto));gap:5px;max-width:170px}
-.action{background:rgba(24,39,48,.94);border:1px solid #78909a;color:#f4f7f8;border-radius:9px;padding:9px 8px;font-size:12px;min-height:38px}
-.action:disabled{opacity:.35}
-#hint{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:#111cda00;background:rgba(10,18,24,.88);border:1px solid #718893;border-radius:8px;padding:6px 10px;font-size:12px;white-space:nowrap;max-width:90%;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
-#panel{position:absolute;inset:0;background:rgba(5,10,14,.94);z-index:5;display:none;overflow:auto;padding:18px}
-#panel.show{display:block}
-.panelbox{max-width:520px;margin:7vh auto 0;background:#1a2932;border:1px solid #718893;border-radius:14px;padding:18px}
-h1,h2{margin:0 0 14px;letter-spacing:.05em}
-button{font:inherit}
-.big{width:100%;padding:12px;margin:5px 0;background:#2c4853;color:#fff;border:1px solid #8aa6ae;border-radius:9px}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.slot{min-height:52px;border:1px solid #627983;border-radius:7px;background:#22333d;color:#eaf1f2;font-size:11px;padding:5px;overflow-wrap:anywhere}
-.slot.selected{outline:2px solid var(--accent)}
-.small{font-size:12px;color:#bdcbd0;line-height:1.6}
-#toast{position:absolute;left:50%;top:48px;transform:translateX(-50%);z-index:7;background:#243c45;border:1px solid #9ab5bd;border-radius:8px;padding:8px 12px;display:none;white-space:nowrap;font-size:13px}
-#titleScreen{position:absolute;inset:0;z-index:10;background:linear-gradient(150deg,#0b151c,#1d3039 55%,#10191f);display:flex;align-items:center;justify-content:center;text-align:center}
-#titleScreen h1{font-size:38px;letter-spacing:.18em}
-#titleScreen p{color:#b9c9ce;font-size:12px;margin:8px 0 28px}
-#titleScreen button{width:190px;padding:14px;background:#315764;border:1px solid #9bbcc5;color:white;border-radius:10px;font-weight:800;letter-spacing:.15em}
-#footerNote{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px;color:#9babb1}
-@media (min-aspect-ratio: 3/4){#hud{width:140px}}
-</style>
+<link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div id="game">
