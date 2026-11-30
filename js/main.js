@@ -138,7 +138,6 @@ const inventoryUI=window.GameInventory.createInventory({
 const openInventory=inventoryUI.openInventory;
 const openStorage=inventoryUI.openStorage;
 function pause(){if(!running)return;paused=true;showPanel('PAUSE',`<button class="big" id="resume">再開</button><button class="big" id="invFromPause">所持品</button><button class="big" id="backTitle">タイトルへ戻る</button>`);$('resume').onclick=()=>{hidePanel();paused=false};$('invFromPause').onclick=openInventory;$('backTitle').onclick=()=>{running=false;hidePanel();$('titleScreen').style.display='flex'}}
-function investigate(){if(!nearObj)return;const o=nearObj;if(!o.checked){o.checked=true}if(!o.item){toast('何も見つからなかった');return}let empty=inventory.indexOf(null);if(empty<0){toast('所持品がいっぱいです');return}const it=o.item;inventory[empty]=it;o.item=null;toast(itemDefs[it].name+'を入手');}
 function useSelected(){
  if(selected<0||!inventory[selected]){toast('アイテムを選択してください');return}
  const it=inventory[selected];
