@@ -91,7 +91,7 @@ function createInventory(ctx){
    };
   });
 
-  ctx.$('invUse').onclick=ctx.onUse;
+  ctx.$('invUse').onclick=useSelected;
   ctx.$('invDrop').onclick=ctx.onDrop;
   ctx.$('invClose').onclick=()=>{
    ctx.hidePanel();
