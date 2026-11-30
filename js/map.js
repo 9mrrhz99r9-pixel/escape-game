@@ -141,6 +141,51 @@ function canSee(e,p,f){
  return true;
 }
 
+function initMaps(floors){
+ floors[0]=makeFloor(24,18,0);
+ floors[1]=makeFloor(40,32,1);
+ floors[2]=makeFloor(40,32,2);
+ floors[3]=makeFloor(40,32,3);
+
+ floors[0].stores=[
+  {x:8,y:6,w:8,h:5,name:'防災センター'}
+ ];
+
+ for(let l=1;l<=3;l++){
+  const f=floors[l];
+
+  f.stores.forEach(s=>{
+   const cx=s.x+Math.floor(s.w/2);
+   const cy=s.y+Math.floor(s.h/2);
+
+   addObject(f,cx,cy,'shelf');
+
+   if(s.w>5)addObject(f,cx+1,cy,'cabinet');
+   if(s.h>4)addObject(f,cx,cy+1,'desk');
+  });
+
+  f.lockers.push(
+   {x:5,y:Math.floor(f.h/2),used:0},
+   {x:f.w-6,y:Math.floor(f.h/2),used:0},
+   {x:Math.floor(f.w/2),y:4,used:0}
+  );
+
+  f.patrol=[
+   {x:4,y:4},
+   {x:f.w-5,y:4},
+   {x:f.w-5,y:f.h-5},
+   {x:4,y:f.h-5}
+  ];
+ }
+
+ floors[0].stairs=[
+  {x:11,y:3},
+  {x:12,y:14}
+ ];
+
+ addObject(floors[0],12,8,'terminal');
+}
+
 window.GameMap={
  makeFloor,
  walkable,
