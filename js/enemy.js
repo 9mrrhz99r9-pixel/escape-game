@@ -2,6 +2,18 @@
 (()=>{
 'use strict';
 
+function getNextFloor(from,to){
+ if(from===0)return 1;
+ if(from===1)return to===0?0:2;
+ if(from===2)return to<2?1:3;
+ if(from===3)return 2;
+ return from;
+}
+
+function getStairIndex(from,to){
+ return from===0?0:(to>from?0:1);
+}
+
 function enemyStep(e, state){
  const {
   floors,
