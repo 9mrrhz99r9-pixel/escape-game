@@ -206,7 +206,7 @@ window.GameMap={
  addObject,
  bfs,
  canSee,
- initMaps
+ initMaps,
  nearest
 };
 
