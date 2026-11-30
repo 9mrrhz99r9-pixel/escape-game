@@ -49,7 +49,6 @@ function resetGame(){
 }
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2200)}
 function getFloor(){return floors[currentFloor]}
-function nearest(list,max=1.5){let best=null,dist=max;for(const o of list){let d=Math.abs(o.x-player.x)+Math.abs(o.y-player.y);if(d<=dist){dist=d;best=o}}return best}
 function nearby(){
  const f=getFloor();nearObj=nearest(f.objects,1.5);nearLocker=nearest(f.lockers,1.2);
  nearStair=nearest(f.stairs,1.5);
