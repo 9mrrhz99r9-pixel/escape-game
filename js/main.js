@@ -103,7 +103,9 @@ function enemyStep(e){
 
 function update(dt){
  if(!running||paused)return;
- gameSeconds+=dt;food=Math.max(0,100-gameSeconds*(100/900));water=Math.max(0,100-gameSeconds*(100/900));
+ gameSeconds+=dt;
+food=Math.max(0,food-dt*(100/900));
+water=Math.max(0,water-dt*(100/900));
  if(food<=0||water<=0){gameOver('食料または水分が尽きました');return}
  // one in-game day every 300 real seconds; replenish food/drink
  if(Math.floor(gameSeconds/300)>Math.floor((gameSeconds-dt)/300)){replenish();toast('食料・飲料水が補充されました')}
