@@ -98,7 +98,11 @@ function update(dt){
  // one in-game day every 300 real seconds; replenish food/drink
  if(Math.floor(gameSeconds/300)>Math.floor((gameSeconds-dt)/300)){replenish();toast('食料・飲料水が補充されました')}
  moveAccum+=dt;if(moveAccum>=.20){moveAccum=0;movePlayer()}
- enemies.forEach(e=>{e.move+=dt;if(e.move>=.30){e.move=0;enemyStep(e)}});
+ if(systemOn&&currentFloor===1&&player.x===exitPos.x&&player.y===exitPos.y){
+ clearGame();
+ return;
+}
+enemies.forEach(e=>{e.move+=dt;if(e.move>=.30){e.move=0;enemyStep(e)}});
  if(hidden){const e=enemies.find(x=>x.floor===currentFloor&&x.mode==='chase');if(e&&Math.abs(e.x-player.x)+Math.abs(e.y-player.y)===0)gameOver('隠れ場所まで怪異が来ました')}
  nearby();updateHud();
 }
