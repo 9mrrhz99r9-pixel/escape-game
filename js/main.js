@@ -124,6 +124,8 @@ const inventoryUI=window.GameInventory.createInventory({
  getInventory:()=>inventory,
  getStorage:()=>storage,
  getSelected:()=>selected,
+ getNearObj:()=>nearObj,
+ toast,
 
  setSelected:value=>{selected=value},
  setPaused:value=>{paused=value},
