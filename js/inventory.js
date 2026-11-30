@@ -118,7 +118,7 @@ function createInventory(ctx){
   render();
  }
 
- return {openInventory,openStorage};
+ return {openInventory,openStorage,investigate};
 }
 
 window.GameInventory={createInventory};
