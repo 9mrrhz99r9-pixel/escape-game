@@ -44,7 +44,7 @@ function enemyStep(e, state){
   gameOver
  } = state;
 
- const f=floors[e.floor];
+ let f=floors[e.floor];
  if(!f)return;
 
  const sees=currentFloor===e.floor&&!hidden&&canSee(e,player,f);
