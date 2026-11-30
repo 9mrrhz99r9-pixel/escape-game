@@ -14,14 +14,10 @@ const canvas=document.getElementById('map');
 const ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
 const floors={};
-const floorNames=['B1','1F','2F','3F'];
-const dirs=[{x:0,y:-1,n:'up'},{x:1,y:0,n:'right'},{x:0,y:1,n:'down'},{x:-1,y:0,n:'left'}];
 let currentFloor=1,player={x:4,y:4,dir:1,step:0},enemies=[],running=false,paused=false,hidden=false;
 let food=100,water=100,gameSeconds=0,selected=-1,inventory=Array(5).fill(null),storage=[Array(16).fill(null),Array(16).fill(null),Array(16).fill(null)];
 let spawnSet=0,systemOn=false,exitPos={x:3,y:15},lastTick=0,moveAccum=0,moveDir=null,toastTimer=null,nearObj=null,nearLocker=null,nearStair=null;
 let renderPlayerX=4,renderPlayerY=4;
-const partNames=['制御ユニット','電源ケーブル','認証キー','起動モジュール'];
-const itemDefs={food:{name:'保存食',restore:20},water:{name:'飲料水',restore:20},part0:{name:partNames[0]},part1:{name:partNames[1]},part2:{name:partNames[2]},part3:{name:partNames[3]}};
 function makeFloor(w,h,level){
  const a=Array.from({length:h},()=>Array(w).fill(0));
  for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(x===0||y===0||x===w-1||y===h-1)a[y][x]=1;
@@ -80,13 +76,7 @@ function initMaps(){
  // candidate objects get fixed item locations each run
 }
 initMaps();
-const spawnPatterns=[
- {p:[5,15],e:[[7,5],[34,6],[20,25]]},
- {p:[20,15],e:[[5,6],[34,24],[6,25]]},
- {p:[8,8],e:[[30,5],[31,25],[20,15]]},
- {p:[30,15],e:[[5,24],[20,5],[34,24]]},
- {p:[20,26],e:[[6,6],[33,7],[33,25]]}
-];
+
 function bfs(f,start,goal){
  const key=(x,y)=>x+','+y,q=[start],prev=new Map([[key(start.x,start.y),null]]);
  while(q.length){const p=q.shift();if(p.x===goal.x&&p.y===goal.y)break;
