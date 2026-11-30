@@ -4,6 +4,8 @@
 function createInventory(ctx){
 
  function openInventory(){
+  ctx.setPaused(true);
+
   const inventory=ctx.getInventory();
   const selected=ctx.getSelected();
 
