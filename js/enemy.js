@@ -53,7 +53,7 @@ function enemyStep(e, state){
   e.mode='chase';
   e.lost=0;
   e.target={x:player.x,y:player.y};
- }else if(e.mode==='chase'){
+ }else if(e.mode==='chase'&&currentFloor===e.floor){
   e.lost+=.3;
   if(e.lost>=2){
    e.mode='return';
