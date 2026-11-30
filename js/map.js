@@ -145,7 +145,8 @@ window.GameMap={
  makeFloor,
  walkable,
  addObject,
- bfs
+ bfs,
+ canSee
 };
 
 })();
