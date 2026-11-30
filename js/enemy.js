@@ -57,8 +57,7 @@ function enemyStep(e, state){
   e.lost+=.3;
   if(e.lost>=2){
    e.mode='return';
-   e.target=f.patrol[e.patrolIndex];
-  }
+}
  }
 
  if(e.mode==='patrol'){
