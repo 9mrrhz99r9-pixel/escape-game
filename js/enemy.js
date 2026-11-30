@@ -14,6 +14,18 @@ function getStairIndex(from,to){
  return from===0?0:(to>from?0:1);
 }
 
+function getEnemyStairInfo(from,to,floors){
+ const nextFloor=getNextFloor(from,to);
+ const stairIndex=getStairIndex(from,nextFloor);
+ const destinationIndex=getDestinationStairIndex(from,nextFloor,stairIndex);
+
+ return {
+  nextFloor,
+  target:floors[from].stairs[stairIndex],
+  destination:floors[nextFloor].stairs[destinationIndex]
+ };
+}
+
 function getDestinationStairIndex(from,to,index){
  if(to===0)return 0;
  if(from===0)return 1;
