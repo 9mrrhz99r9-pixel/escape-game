@@ -191,7 +191,8 @@ window.GameMap={
  walkable,
  addObject,
  bfs,
- canSee
+ canSee,
+ initMaps
 };
 
 })();
