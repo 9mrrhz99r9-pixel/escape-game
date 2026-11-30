@@ -47,14 +47,6 @@ function initMaps(){
 }
 initMaps();
 
-function bfs(f,start,goal){
- const key=(x,y)=>x+','+y,q=[start],prev=new Map([[key(start.x,start.y),null]]);
- while(q.length){const p=q.shift();if(p.x===goal.x&&p.y===goal.y)break;
-  for(const d of dirs){let x=p.x+d.x,y=p.y+d.y,k=key(x,y);if(walkable(f,x,y)&&!prev.has(k)){prev.set(k,key(p.x,p.y));q.push({x,y})}}
- }
- let k=key(goal.x,goal.y);if(!prev.has(k))return [];
- const path=[];while(k){let [x,y]=k.split(',').map(Number);path.push({x,y});k=prev.get(k)}return path.reverse();
-}
 function resetGame(){
  currentFloor=1;food=100;water=100;gameSeconds=0;inventory=Array(5).fill(null);storage=storage.map(()=>Array(16).fill(null));selected=-1;systemOn=false;hidden=false;paused=false;
  spawnSet=Math.floor(Math.random()*spawnPatterns.length);let sp=spawnPatterns[spawnSet];player={x:sp.p[0],y:sp.p[1],dir:1,step:0,floor:1};renderPlayerX=player.x;renderPlayerY=player.y;
