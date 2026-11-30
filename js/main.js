@@ -103,13 +103,7 @@ function enemyStep(e){
  if(e.path&&e.path.length>1){let n=e.path[1];e.dir=dirs.findIndex(d=>d.x===n.x-e.x&&d.y===n.y-e.y);e.x=n.x;e.y=n.y}
  if(currentFloor===e.floor&&e.x===player.x&&e.y===player.y){gameOver('怪異に捕まりました')}
 }
-function canSee(e,p,f){
- const dx=p.x-e.x,dy=p.y-e.y,dist=Math.hypot(dx,dy);if(dist>8||dist===0)return false;
- const d=dirs[e.dir]||dirs[2],dot=(dx*d.x+dy*d.y)/dist;if(dot<Math.cos(Math.PI/3))return false;
- // line-of-sight grid walk
- let steps=Math.ceil(dist*2);for(let i=1;i<steps;i++){let x=Math.round(e.x+dx*i/steps),y=Math.round(e.y+dy*i/steps);if(f.a[y]?.[x]===1||f.a[y]?.[x]===2)return false}
- return true;
-}
+
 function update(dt){
  if(!running||paused)return;
  gameSeconds+=dt;food=Math.max(0,100-gameSeconds*(100/900));water=Math.max(0,100-gameSeconds*(100/900));
