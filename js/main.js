@@ -23,40 +23,6 @@ let currentFloor=1,player={x:4,y:4,dir:1,step:0},enemies=[],running=false,paused
 let food=100,water=100,gameSeconds=0,selected=-1,inventory=Array(5).fill(null),storage=[Array(16).fill(null),Array(16).fill(null),Array(16).fill(null)];
 let spawnSet=0,systemOn=false,exitPos={x:3,y:15},lastTick=0,moveAccum=0,moveDir=null,toastTimer=null,nearObj=null,nearLocker=null,nearStair=null;
 let renderPlayerX=4,renderPlayerY=4;
-function makeFloor(w,h,level){
- const a=Array.from({length:h},()=>Array(w).fill(0));
- for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(x===0||y===0||x===w-1||y===h-1)a[y][x]=1;
- const atr={x:Math.floor(w/2)-4,y:Math.floor(h/2)-3,w:8,h:6};
- for(let y=atr.y;y<atr.y+atr.h;y++)for(let x=atr.x;x<atr.x+atr.w;x++)a[y][x]=2;
- // Main corridors around the atrium
- const corridorY=Math.floor(h/2),corridorX=Math.floor(w/2);
- for(let x=1;x<w-1;x++)a[corridorY][x]=0;
- for(let y=1;y<h-1;y++)a[y][corridorX]=0;
- // Store blocks, with one opening each
- const stores=[];
- const blocks=[
-  [2,2,8,6],[w-10,2,8,6],[2,h-8,8,6],[w-10,h-8,8,6],
-  [Math.floor(w/2)-3,2,6,5],[Math.floor(w/2)-3,h-7,6,5],
-  [2,Math.floor(h/2)-2,6,5],[w-8,Math.floor(h/2)-2,6,5]
- ];
- blocks.forEach((b,i)=>{
-  let [x,y,bw,bh]=b;
-  for(let yy=y;yy<y+bh;yy++)for(let xx=x;xx<x+bw;xx++){
-   if(xx===x||xx===x+bw-1||yy===y||yy===y+bh-1)a[yy][xx]=1;
-  }
-  let doorX=x+Math.floor(bw/2),doorY=y+bh-1;
-  if(i===4||i===6){doorY=y+Math.floor(bh/2);doorX=x+bw-1}
-  a[doorY][doorX]=0;
-  stores.push({x:x+1,y:y+1,w:bw-2,h:bh-2,door:{x:doorX,y:doorY},name:['食品','衣料','家電','生活用品','飲食','娯楽','雑貨','サービス'][i]});
- });
- // Stairs/escalators at corresponding positions on each floor
- const stairs=[{x:Math.floor(w/2)-2,y:2},{x:Math.floor(w/2)+2,y:h-3}];
- stairs.forEach(s=>{a[s.y][s.x]=0});
- if(level===0){ // compact basement
-  for(let y=2;y<h-2;y++)for(let x=2;x<w-2;x++)if(x>5&&x<w-6&&y>4&&y<h-5)a[y][x]=0;
- }
- return {w,h,a,stores,atrium:atr,stairs,objects:[],lockers:[],patrol:[]};
-}
 function walkable(f,x,y){return x>=0&&y>=0&&x<f.w&&y<f.h&&f.a[y][x]!==1&&f.a[y][x]!==2}
 function addObject(f,x,y,type='shelf'){if(walkable(f,x,y))f.objects.push({x,y,type,checked:false,item:null})}
 function initMaps(){
