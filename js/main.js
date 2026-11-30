@@ -118,7 +118,7 @@ enemies.forEach(e=>{e.move+=dt;if(e.move>=.30){e.move=0;enemyStep(e)}});
 }
 function replenish(){
  const objects=[];for(let l=1;l<=3;l++)floors[l].objects.forEach(o=>objects.push(o));
- const foodCount=10+Math.floor(Math.random()*11),waterCount=10+Math.floor(Math.random()*11);
+ const foodCount=replenishFoodCount,waterCount=replenishWaterCount;
  const shuffled=objects.slice().sort(()=>Math.random()-.5);
  for(let i=0;i<foodCount;i++){const o=shuffled[i%shuffled.length];if(o){if(!o.item)o.item='food';else{const empty=shuffled.find(x=>!x.item);if(empty)empty.item='food'}}}
  for(let i=0;i<waterCount;i++){const o=shuffled[(foodCount+i)%shuffled.length];if(o){if(!o.item)o.item='water';else{const empty=shuffled.find(x=>!x.item);if(empty)empty.item='water'}}}
