@@ -14,6 +14,12 @@ function getStairIndex(from,to){
  return from===0?0:(to>from?0:1);
 }
 
+function getDestinationStairIndex(from,to,index){
+ if(to===0)return 0;
+ if(from===0)return 1;
+ return index;
+}
+
 function enemyStep(e, state){
  const {
   floors,
