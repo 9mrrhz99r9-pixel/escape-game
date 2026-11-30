@@ -127,7 +127,8 @@ function bfs(f,start,goal){
 window.GameMap={
  makeFloor,
  walkable,
- addObject
+ addObject,
+ bfs
 };
 
 })();
