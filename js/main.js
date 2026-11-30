@@ -137,7 +137,6 @@ const inventoryUI=window.GameInventory.createInventory({
  setPaused:value=>{paused=value},
 
  hidePanel,
- onUse:useSelected,
  onDrop:dropSelected
 });
 
