@@ -74,10 +74,16 @@ function setFloor(level){
  currentFloor=level;player.floor=level;const f=getFloor();const st=f.stairs[0];player.x=st.x;player.y=st.y+1;player.step=0;renderPlayerX=player.x;renderPlayerY=player.y;toast(level===0?'B1 防災センター':floorNames[level]+'へ移動');nearby();
 }
 function movePlayer(){
- if(!moveDir||!running||paused||hidden)return;
- let d=dirs.find(x=>x.n===moveDir);if(!d)return;
- const f=getFloor(),nx=player.x+d.x,ny=player.y+d.y;
- if(walkable(f,nx,ny)){player.x=nx;player.y=ny;player.dir=dirs.indexOf(d)}
+ window.GamePlayer.movePlayer({
+  moveDir,
+  running,
+  paused,
+  hidden,
+  dirs,
+  player,
+  floor:getFloor(),
+  walkable
+ });
 }
 function enemyStep(e){
  window.GameEnemy.enemyStep(e,{
