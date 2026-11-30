@@ -56,8 +56,8 @@ replenishWaterCount=total-replenishFoodCount;
  const all=[];for(let l=1;l<=3;l++)floors[l].objects.forEach(o=>all.push(o));
  const available=all.filter(o=>!o.item);
  available.sort(()=>Math.random()-.5);
- available.slice(0,fc).forEach(o=>{o.item='food'});
- available.slice(fc,fc+wc).forEach(o=>{o.item='water'});
+ available.slice(0,replenishFoodCount).forEach(o=>{o.item='food'});
+ available.slice(replenishFoodCount,replenishFoodCount+replenishWaterCount).forEach(o=>{o.item='water'});
  lastTick=performance.now();running=true;hidePanel();$('titleScreen').style.display='none';toast('AM 8:00 — モール内で脱出に必要な物資を探そう');
 }
 function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2200)}
