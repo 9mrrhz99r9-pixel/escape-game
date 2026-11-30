@@ -1,6 +1,17 @@
 (()=>{
 'use strict';
-const TILE=32, canvas=document.getElementById('map'),ctx=canvas.getContext('2d');
+
+const {
+  TILE,
+  floorNames,
+  dirs,
+  partNames,
+  itemDefs,
+  spawnPatterns
+} = window.GameConfig;
+
+const canvas=document.getElementById('map');
+const ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
 const floors={};
 const floorNames=['B1','1F','2F','3F'];
