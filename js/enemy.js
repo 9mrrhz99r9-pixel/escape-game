@@ -70,8 +70,20 @@ function enemyStep(e, state){
   e.path=bfs(f,e,target);
 
  }else if(e.mode==='chase'){
-  if(currentFloor===e.floor)
+  if(currentFloor===e.floor){
    e.path=bfs(f,e,player);
+  }else{
+   const info=getEnemyStairInfo(e.floor,currentFloor,floors);
+   e.path=bfs(f,e,info.target);
+
+   if(e.x===info.target.x&&e.y===info.target.y){
+    e.floor=info.nextFloor;
+    e.x=info.destination.x;
+    e.y=info.destination.y;
+    e.path=[];
+    f=floors[e.floor];
+   }
+  }
 
  }else if(e.mode==='return'){
   let target=f.patrol[e.patrolIndex];
