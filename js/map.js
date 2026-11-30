@@ -97,6 +97,33 @@ function addObject(f,x,y,type='shelf'){
   f.objects.push({x,y,type,checked:false,item:null});
 }
 
+function bfs(f,start,goal){
+ const key=(x,y)=>x+','+y,q=[start],prev=new Map([[key(start.x,start.y),null]]);
+ while(q.length){
+  const p=q.shift();
+  if(p.x===goal.x&&p.y===goal.y)break;
+
+  for(const d of dirs){
+   let x=p.x+d.x,y=p.y+d.y,k=key(x,y);
+   if(walkable(f,x,y)&&!prev.has(k)){
+    prev.set(k,key(p.x,p.y));
+    q.push({x,y});
+   }
+  }
+ }
+
+ let k=key(goal.x,goal.y);
+ if(!prev.has(k))return [];
+
+ const path=[];
+ while(k){
+  let [x,y]=k.split(',').map(Number);
+  path.push({x,y});
+  k=prev.get(k);
+ }
+ return path.reverse();
+}
+
 window.GameMap={
  makeFloor,
  walkable,
