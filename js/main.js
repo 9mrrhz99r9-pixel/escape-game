@@ -14,6 +14,11 @@ const canvas=document.getElementById('map');
 const ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
 const floors={};
+const {
+ makeFloor,
+ walkable,
+ addObject
+} = window.GameMap;
 let currentFloor=1,player={x:4,y:4,dir:1,step:0},enemies=[],running=false,paused=false,hidden=false;
 let food=100,water=100,gameSeconds=0,selected=-1,inventory=Array(5).fill(null),storage=[Array(16).fill(null),Array(16).fill(null),Array(16).fill(null)];
 let spawnSet=0,systemOn=false,exitPos={x:3,y:15},lastTick=0,moveAccum=0,moveDir=null,toastTimer=null,nearObj=null,nearLocker=null,nearStair=null;
