@@ -26,27 +26,7 @@ let currentFloor=1,player={x:4,y:4,dir:1,step:0},enemies=[],running=false,paused
 let food=100,water=100,gameSeconds=0,selected=-1,inventory=Array(5).fill(null),storage=[Array(16).fill(null),Array(16).fill(null),Array(16).fill(null)];
 let spawnSet=0,systemOn=false,exitPos={x:3,y:15},lastTick=0,moveAccum=0,moveDir=null,toastTimer=null,nearObj=null,nearLocker=null,nearStair=null;
 let renderPlayerX=4,renderPlayerY=4;
-function initMaps(){
- floors[0]=makeFloor(24,18,0);
- floors[1]=makeFloor(40,32,1);floors[2]=makeFloor(40,32,2);floors[3]=makeFloor(40,32,3);
- // Basement facilities and management center
- floors[0].stores=[{x:8,y:6,w:8,h:5,name:'防災センター'}];
- // Investigable furniture in each store, 40-60 objects in total
- for(let l=1;l<=3;l++){
-  const f=floors[l];
-  f.stores.forEach(s=>{
-   const cx=s.x+Math.floor(s.w/2),cy=s.y+Math.floor(s.h/2);
-   addObject(f,cx,cy,'shelf');
-   if(s.w>5)addObject(f,cx+1,cy,'cabinet');
-   if(s.h>4)addObject(f,cx,cy+1,'desk');
-  });
-  f.lockers.push({x:5,y:Math.floor(f.h/2),used:0},{x:f.w-6,y:Math.floor(f.h/2),used:0},{x:Math.floor(f.w/2),y:4,used:0});
-  f.patrol=[{x:4,y:4},{x:f.w-5,y:4},{x:f.w-5,y:f.h-5},{x:4,y:f.h-5}];
- }
- floors[0].stairs=[{x:11,y:3},{x:12,y:14}];
- addObject(floors[0],12,8,'terminal');
- // candidate objects get fixed item locations each run
-}
+
 initMaps();
 
 function resetGame(){
