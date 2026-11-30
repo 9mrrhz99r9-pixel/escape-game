@@ -19,7 +19,8 @@ const {
  walkable,
  addObject,
  bfs,
- canSee
+ canSee,
+ initMaps
 } = window.GameMap;
 let currentFloor=1,player={x:4,y:4,dir:1,step:0},enemies=[],running=false,paused=false,hidden=false;
 let food=100,water=100,gameSeconds=0,selected=-1,inventory=Array(5).fill(null),storage=[Array(16).fill(null),Array(16).fill(null),Array(16).fill(null)];
