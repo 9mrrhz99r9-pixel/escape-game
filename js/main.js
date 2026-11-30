@@ -143,15 +143,6 @@ const inventoryUI=window.GameInventory.createInventory({
 const openInventory=inventoryUI.openInventory;
 const openStorage=inventoryUI.openStorage;
 function pause(){if(!running)return;paused=true;showPanel('PAUSE',`<button class="big" id="resume">再開</button><button class="big" id="invFromPause">所持品</button><button class="big" id="backTitle">タイトルへ戻る</button>`);$('resume').onclick=()=>{hidePanel();paused=false};$('invFromPause').onclick=openInventory;$('backTitle').onclick=()=>{running=false;hidePanel();$('titleScreen').style.display='flex'}}
-function useSelected(){
- if(selected<0||!inventory[selected]){toast('アイテムを選択してください');return}
- const it=inventory[selected];
- if(it==='food'){food=Math.min(100,food+20);inventory[selected]=null}
- else if(it==='water'){water=Math.min(100,water+20);inventory[selected]=null}
- else if(it.startsWith('part')){toast('この部品は防災センターで使用します');return}
- else return;
- selected=-1;updateHud();openInventory()
-}
 function dropSelected(){if(selected<0||!inventory[selected])return;inventory[selected]=null;selected=-1;toast('アイテムを捨てました');openInventory()}
 function hideInLocker(){if(!nearLocker)return;hidden=true;toast('ロッカーに隠れた — 移動入力で出る');}
 function useTerminal(){
