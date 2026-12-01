@@ -60,6 +60,18 @@ function createInventory(ctx){
   openInventory();
  }
 
+ function dropSelected(){
+  const selected=ctx.getSelected();
+  const inventory=ctx.getInventory();
+
+  if(selected<0||!inventory[selected])return;
+
+  inventory[selected]=null;
+  ctx.setSelected(-1);
+  ctx.toast('アイテムを捨てました');
+  openInventory();
+ }
+
  function openInventory(){
   ctx.setPaused(true);
 
