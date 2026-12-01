@@ -41,7 +41,6 @@ replenishFoodCount=itemCounts.foodCount;
 replenishWaterCount=itemCounts.waterCount;
  lastTick=performance.now();running=true;hidePanel();$('titleScreen').style.display='none';toast('AM 8:00 — モール内で脱出に必要な物資を探そう');
 }
-function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.style.display='none',2200)}
 function getFloor(){return floors[currentFloor]}
 function nearby(){
  const f=getFloor();
