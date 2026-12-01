@@ -104,7 +104,7 @@ function createInventory(ctx){
   });
 
   ctx.$('invUse').onclick=useSelected;
-  ctx.$('invDrop').onclick=ctx.onDrop;
+  ctx.$('invDrop').onclick=dropSelected;
   ctx.$('invClose').onclick=()=>{
    ctx.hidePanel();
    ctx.setPaused(false);
