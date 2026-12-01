@@ -118,8 +118,6 @@ function gameOver(reason){running=false;hidden=false;showPanel('GAME OVER',`<p>$
 function clearGame(){running=false;showPanel('GAME CLEAR',`<p>脱出成功</p><p>クリア時間：${formatTime(gameSeconds)}</p><button class="big" id="toTitle">タイトルへ戻る</button><button class="big" id="retry">リトライ</button>`);bindEnd()}
 function formatTime(s){return `${Math.floor(s/60)}分${Math.floor(s%60)}秒`}
 function bindEnd(){$('toTitle').onclick=()=>{hidePanel();$('titleScreen').style.display='flex'};$('retry').onclick=resetGame}
-function showPanel(title,body){paused=true;const p=$('panel');p.innerHTML=`<div class="panelbox"><h2>${title}</h2>${body}</div>`;p.classList.add('show')}
-function hidePanel(){$('panel').classList.remove('show')}
 const inventoryUI=window.GameInventory.createInventory({
  $,
  itemDefs,
