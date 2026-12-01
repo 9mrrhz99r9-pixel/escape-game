@@ -13,8 +13,10 @@ const {
 const canvas=document.getElementById('map');
 const ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
-const ui=window.GameUI.createUI($);
+const ui=window.GameUI.createUI($,value=>{paused=value});
 const toast=ui.toast;
+const showPanel=ui.showPanel;
+const hidePanel=ui.hidePanel;
 const floors={};
 const {
  makeFloor,
