@@ -13,6 +13,8 @@ const {
 const canvas=document.getElementById('map');
 const ctx=canvas.getContext('2d');
 const $=id=>document.getElementById(id);
+const ui=window.GameUI.createUI($);
+const toast=ui.toast;
 const floors={};
 const {
  makeFloor,
