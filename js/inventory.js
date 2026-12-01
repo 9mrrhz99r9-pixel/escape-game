@@ -160,7 +160,7 @@ function createInventory(ctx){
   render();
  }
 
- return {openInventory,openStorage,investigate,useSelected};
+ return {openInventory,openStorage,investigate,useSelected,dropSelected};
 }
 
 window.GameInventory={createInventory};
