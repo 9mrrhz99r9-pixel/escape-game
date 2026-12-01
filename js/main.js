@@ -142,7 +142,6 @@ const inventoryUI=window.GameInventory.createInventory({
 const openInventory=inventoryUI.openInventory;
 const openStorage=inventoryUI.openStorage;
 function pause(){if(!running)return;paused=true;showPanel('PAUSE',`<button class="big" id="resume">再開</button><button class="big" id="invFromPause">所持品</button><button class="big" id="backTitle">タイトルへ戻る</button>`);$('resume').onclick=()=>{hidePanel();paused=false};$('invFromPause').onclick=openInventory;$('backTitle').onclick=()=>{running=false;hidePanel();$('titleScreen').style.display='flex'}}
-function dropSelected(){if(selected<0||!inventory[selected])return;inventory[selected]=null;selected=-1;toast('アイテムを捨てました');openInventory()}
 function hideInLocker(){if(!nearLocker)return;hidden=true;toast('ロッカーに隠れた — 移動入力で出る');}
 function useTerminal(){
  const have=partNames.every((_,i)=>inventory.includes('part'+i));
