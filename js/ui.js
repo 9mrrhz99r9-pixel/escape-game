@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 
-function createUI($){
+function createUI($,setPaused){
  let toastTimer=null;
 
  function toast(msg){
@@ -14,7 +14,18 @@ function createUI($){
   },2200);
  }
 
- return {toast};
+ function showPanel(title,body){
+  setPaused(true);
+  const p=$('panel');
+  p.innerHTML=`<div class="panelbox"><h2>${title}</h2>${body}</div>`;
+  p.classList.add('show');
+ }
+
+ function hidePanel(){
+  $('panel').classList.remove('show');
+ }
+
+ return {toast,showPanel,hidePanel};
 }
 
 window.GameUI={createUI};
