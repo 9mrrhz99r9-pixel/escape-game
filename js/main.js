@@ -215,6 +215,6 @@ canvas.addEventListener('pointerup',()=>{pointer=null;moveDir=null});canvas.addE
 $('start').onclick=resetGame;$('pause').onclick=pause;
 $('inventoryBtn').onclick=openInventory;$('investigateBtn').onclick=inventoryUI.investigate;
 $('useBtn').onclick=()=>{if(currentFloor===0&&nearObj?.type==='terminal')useTerminal();else inventoryUI.useSelected()};
-$('dropBtn').onclick=dropSelected;
+$('dropBtn').onclick=inventoryUI.dropSelected;
 let last=performance.now();function loop(now){let dt=Math.min((now-last)/1000,.05);last=now;update(dt);requestAnimationFrame(loop)}requestAnimationFrame(loop);draw();updateHud();
 })();
