@@ -37,7 +37,7 @@ function bindEnd(resetGame){
  $('retry').onclick=resetGame;
 }
 
- return {toast,showPanel,hidePanel,bindEnd};
+ return {toast,showPanel,hidePanel,bindEnd,formatTime};
 }
 
 window.GameUI={createUI};
