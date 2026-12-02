@@ -176,6 +176,8 @@ function interactFloor(){
  if(currentFloor===0)setFloor(1);else if(currentFloor===1)setFloor(nearStair.y<getFloor().h/2?2:0);else if(currentFloor===2)setFloor(nearStair.y<getFloor().h/2?3:1);else setFloor(2);
 }
 
+const draw=renderer.draw;
+
 let pointer=null;
 canvas.addEventListener('pointerdown',e=>{if(!running||paused)return;pointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!pointer||!running||paused)return;let dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(Math.hypot(dx,dy)>12){moveDir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');pointer={x:e.clientX,y:e.clientY};if(hidden){hidden=false;toast('ロッカーから出た')}}});
