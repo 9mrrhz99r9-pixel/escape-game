@@ -93,16 +93,7 @@ const gameFlow=window.GameFlow.createGameFlow({
  setRunning:value=>{running=value}
 });
 
-function resetGame(){
- currentFloor=1;food=100;water=100;gameSeconds=0;inventory=Array(5).fill(null);storage=storage.map(()=>Array(16).fill(null));selected=-1;systemOn=false;hidden=false;paused=false;
- spawnSet=Math.floor(Math.random()*spawnPatterns.length);let sp=spawnPatterns[spawnSet];player={x:sp.p[0],y:sp.p[1],dir:1,step:0,floor:1};renderPlayerX=player.x;renderPlayerY=player.y;
- enemies=[];
- for(let l=1;l<=3;l++){let pos=sp.e[l-1];enemies.push({floor:l,homeFloor:l,x:pos[0],y:pos[1],renderX:pos[0],renderY:pos[1],dir:2,mode:'patrol',lost:0,routeIndex:0,move:0,path:[],target:null,patrolIndex:0})}
- const itemCounts=window.GameItems.initializeItems(floors);
-replenishFoodCount=itemCounts.foodCount;
-replenishWaterCount=itemCounts.waterCount;
- lastTick=performance.now();running=true;hidePanel();$('titleScreen').style.display='none';toast('AM 8:00 — モール内で脱出に必要な物資を探そう');
-}
+const resetGame=gameFlow.resetGame;
 function getFloor(){return floors[currentFloor]}
 function nearby(){
  const f=getFloor();
