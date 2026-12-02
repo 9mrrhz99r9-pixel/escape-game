@@ -58,6 +58,41 @@ const renderer=window.GameRender.createRenderer(ctx,{
 
 initMaps(floors);
 
+const gameFlow=window.GameFlow.createGameFlow({
+ floors,
+ spawnPatterns,
+ $,
+ toast,
+ hidePanel,
+
+ setCurrentFloor:value=>{currentFloor=value},
+ setFood:value=>{food=value},
+ setWater:value=>{water=value},
+ setGameSeconds:value=>{gameSeconds=value},
+ setInventory:value=>{inventory=value},
+ getStorage:()=>storage,
+ setStorage:value=>{storage=value},
+ setSelected:value=>{selected=value},
+ setSystemOn:value=>{systemOn=value},
+ setHidden:value=>{hidden=value},
+ setPaused:value=>{paused=value},
+ setPlayer:value=>{player=value},
+ setEnemies:value=>{enemies=value},
+
+ setRenderPosition:(x,y)=>{
+  renderPlayerX=x;
+  renderPlayerY=y;
+ },
+
+ setReplenishCounts:(foodCount,waterCount)=>{
+  replenishFoodCount=foodCount;
+  replenishWaterCount=waterCount;
+ },
+
+ setLastTick:value=>{lastTick=value},
+ setRunning:value=>{running=value}
+});
+
 function resetGame(){
  currentFloor=1;food=100;water=100;gameSeconds=0;inventory=Array(5).fill(null);storage=storage.map(()=>Array(16).fill(null));selected=-1;systemOn=false;hidden=false;paused=false;
  spawnSet=Math.floor(Math.random()*spawnPatterns.length);let sp=spawnPatterns[spawnSet];player={x:sp.p[0],y:sp.p[1],dir:1,step:0,floor:1};renderPlayerX=player.x;renderPlayerY=player.y;
