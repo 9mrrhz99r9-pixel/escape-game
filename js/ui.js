@@ -25,6 +25,14 @@ function createUI($,setPaused){
   $('panel').classList.remove('show');
  }
 
+function bindEnd(resetGame){
+ $('toTitle').onclick=()=>{
+  hidePanel();
+  $('titleScreen').style.display='flex';
+ };
+ $('retry').onclick=resetGame;
+}
+
  return {toast,showPanel,hidePanel};
 }
 
