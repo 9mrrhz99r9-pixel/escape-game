@@ -17,6 +17,7 @@ function createInput(options){
   pause,
   openInventory,
   hideInLocker,
+  interactFloor,
   investigate,
   useSelected,
   dropSelected,
@@ -67,6 +68,7 @@ function createInput(options){
   $('inventoryBtn').onclick=openInventory;
   $('investigateBtn').onclick=investigate;
   $('hideBtn').onclick=hideInLocker;
+  $('floorBtn').onclick=interactFloor;
 
   $('useBtn').onclick=()=>{
    if(getCurrentFloor()===0&&getNearObj()?.type==='terminal'){
