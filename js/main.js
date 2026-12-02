@@ -175,60 +175,7 @@ function interactFloor(){
  if(!nearStair)return;
  if(currentFloor===0)setFloor(1);else if(currentFloor===1)setFloor(nearStair.y<getFloor().h/2?2:0);else if(currentFloor===2)setFloor(nearStair.y<getFloor().h/2?3:1);else setFloor(2);
 }
-function draw(){
- const r=$('view').getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);
- if(canvas.width!==Math.floor(r.width*dpr)||canvas.height!==Math.floor(r.height*dpr)){canvas.width=Math.floor(r.width*dpr);canvas.height=Math.floor(r.height*dpr)}
- ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle='#0b1217';ctx.fillRect(0,0,r.width,r.height);
- const f=getFloor(),cols=Math.ceil(r.width/TILE)+2,rows=Math.ceil(r.height/TILE)+2;
- renderPlayerX+=(player.x-renderPlayerX)*Math.min(1,0.22);renderPlayerY+=(player.y-renderPlayerY)*Math.min(1,0.22);
- const ox=renderPlayerX*TILE-r.width/2,oy=renderPlayerY*TILE-r.height/2;
- for(let y=0;y<rows;y++)for(let x=0;x<cols;x++){let wx=Math.floor(ox/TILE)+x,wy=Math.floor(oy/TILE)+y;if(wx<0||wy<0||wx>=f.w||wy>=f.h)continue;let px=wx*TILE-ox,py=wy*TILE-oy,t=f.a[wy][wx];
-  ctx.fillStyle=t===1?'#52616a':t===2?'#0b171d':'#29383e';ctx.fillRect(px,py,TILE,TILE);
-  ctx.strokeStyle='rgba(170,195,201,.08)';ctx.strokeRect(px,py,TILE,TILE);
- }
- // store/facility signage and placeholders
- f.stores.forEach(s=>{let px=s.x*TILE-ox,py=s.y*TILE-oy;ctx.fillStyle='#b8c8c4';ctx.font='10px sans-serif';ctx.fillText(s.name,px,py+10)});
- f.objects.forEach(o=>{let px=o.x*TILE-ox+8,py=o.y*TILE-oy+8;ctx.fillStyle=o.type==='terminal'?'#d6a85f':'#9cabb0';ctx.fillRect(px,py,16,16);ctx.fillStyle='#23343b';ctx.fillRect(px+4,py+4,8,8)});
- f.lockers.forEach(o=>{ctx.fillStyle='#54717b';ctx.fillRect(o.x*TILE-ox+4,o.y*TILE-oy+2,24,28)});
- f.stairs.forEach(o=>{ctx.fillStyle='#c6a86e';ctx.fillRect(o.x*TILE-ox+4,o.y*TILE-oy+4,24,24);ctx.fillStyle='#18242a';ctx.font='10px sans-serif';ctx.fillText('⇅',o.x*TILE-ox+9,o.y*TILE-oy+19)});
- enemies.filter(e=>e.floor===currentFloor).forEach(e=>{
- if(!paused){
-  e.renderX+=(e.x-e.renderX)*.18;
-  e.renderY+=(e.y-e.renderY)*.18;
- }
-  ctx.fillStyle='#a34d55';
- ctx.beginPath();
- ctx.arc(
-  e.renderX*TILE-ox+16,
-  e.renderY*TILE-oy+16,
-  12,
-  0,
-  Math.PI*2
- );
- ctx.fill();
-});
 
-if(!hidden){
- ctx.fillStyle='#8bd3c7';
- ctx.beginPath();
- ctx.arc(renderPlayerX*TILE-ox+16,renderPlayerY*TILE-oy+16,10,0,Math.PI*2);
- ctx.fill();
- let d=dirs[player.dir];
- ctx.strokeStyle='#14262c';
- ctx.lineWidth=3;
- ctx.beginPath();
- ctx.moveTo(renderPlayerX*TILE-ox+16,renderPlayerY*TILE-oy+16);
- ctx.lineTo(renderPlayerX*TILE-ox+16+d.x*9,renderPlayerY*TILE-oy+16+d.y*9);
- ctx.stroke();
-}
-
-if(currentFloor===1){
- ctx.fillStyle=systemOn?'#8bd3c7':'#8a9ba0';
- ctx.fillRect(exitPos.x*TILE-ox,exitPos.y*TILE-oy,32,8);
-}
-
-requestAnimationFrame(draw);
-}
 let pointer=null;
 canvas.addEventListener('pointerdown',e=>{if(!running||paused)return;pointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!pointer||!running||paused)return;let dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(Math.hypot(dx,dy)>12){moveDir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');pointer={x:e.clientX,y:e.clientY};if(hidden){hidden=false;toast('ロッカーから出た')}}});
