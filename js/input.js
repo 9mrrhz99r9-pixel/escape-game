@@ -7,21 +7,21 @@ function createInput(options){
   $,
   isRunning,
   isPaused,
-  getMoveDir,
-  setMoveDir,
-  setPointer,
   getPointer,
+  setPointer,
+  setMoveDir,
+  getHidden,
   setHidden,
   toast,
   resetGame,
   pause,
   openInventory,
   investigate,
-  useItem,
-  dropItem,
+  useSelected,
+  dropSelected,
   useTerminal,
-  isTerminalNearby,
-  getCurrentFloor
+  getCurrentFloor,
+  getNearObj
  }=options;
 
  function bind(){
@@ -35,8 +35,8 @@ function createInput(options){
    const pointer=getPointer();
    if(!pointer||!isRunning()||isPaused())return;
 
-   let dx=e.clientX-pointer.x;
-   let dy=e.clientY-pointer.y;
+   const dx=e.clientX-pointer.x;
+   const dy=e.clientY-pointer.y;
 
    if(Math.hypot(dx,dy)>12){
     setMoveDir(
@@ -46,7 +46,7 @@ function createInput(options){
     );
     setPointer({x:e.clientX,y:e.clientY});
 
-    if(options.isHidden()){
+    if(getHidden()){
      setHidden(false);
      toast('ロッカーから出た');
     }
@@ -67,14 +67,14 @@ function createInput(options){
   $('investigateBtn').onclick=investigate;
 
   $('useBtn').onclick=()=>{
-   if(getCurrentFloor()===0&&isTerminalNearby()){
+   if(getCurrentFloor()===0&&getNearObj()?.type==='terminal'){
     useTerminal();
    }else{
-    useItem();
+    useSelected();
    }
   };
 
-  $('dropBtn').onclick=dropItem;
+  $('dropBtn').onclick=dropSelected;
  }
 
  return {bind};
