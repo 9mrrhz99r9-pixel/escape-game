@@ -18,6 +18,7 @@ const toast=ui.toast;
 const showPanel=ui.showPanel;
 const hidePanel=ui.hidePanel;
 const bindEnd=ui.bindEnd;
+const formatTime=ui.formatTime;
 const floors={};
 const {
  makeFloor,
