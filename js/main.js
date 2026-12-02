@@ -17,6 +17,7 @@ const ui=window.GameUI.createUI($,value=>{paused=value});
 const toast=ui.toast;
 const showPanel=ui.showPanel;
 const hidePanel=ui.hidePanel;
+const bindEnd=ui.bindEnd;
 const floors={};
 const {
  makeFloor,
