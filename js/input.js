@@ -66,6 +66,7 @@ function createInput(options){
   $('pause').onclick=pause;
   $('inventoryBtn').onclick=openInventory;
   $('investigateBtn').onclick=investigate;
+  $('hideBtn').onclick=hideInLocker;
 
   $('useBtn').onclick=()=>{
    if(getCurrentFloor()===0&&getNearObj()?.type==='terminal'){
