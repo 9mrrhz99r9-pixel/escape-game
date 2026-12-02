@@ -25,6 +25,10 @@ function createUI($,setPaused){
   $('panel').classList.remove('show');
  }
 
+function formatTime(s){
+ return `${Math.floor(s/60)}分${Math.floor(s%60)}秒`;
+}
+
 function bindEnd(resetGame){
  $('toTitle').onclick=()=>{
   hidePanel();
