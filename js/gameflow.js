@@ -29,8 +29,6 @@ function createGameFlow(options){
 
 }
 
-}
-
 window.GameFlow={createGameFlow};
 
 })();
