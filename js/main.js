@@ -215,12 +215,35 @@ function interactFloor(){
 const draw=renderer.draw;
 
 let pointer=null;
-canvas.addEventListener('pointerdown',e=>{if(!running||paused)return;pointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId)});
-canvas.addEventListener('pointermove',e=>{if(!pointer||!running||paused)return;let dx=e.clientX-pointer.x,dy=e.clientY-pointer.y;if(Math.hypot(dx,dy)>12){moveDir=Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up');pointer={x:e.clientX,y:e.clientY};if(hidden){hidden=false;toast('ロッカーから出た')}}});
-canvas.addEventListener('pointerup',()=>{pointer=null;moveDir=null});canvas.addEventListener('pointercancel',()=>{pointer=null;moveDir=null});
-$('start').onclick=resetGame;$('pause').onclick=pause;
-$('inventoryBtn').onclick=openInventory;$('investigateBtn').onclick=inventoryUI.investigate;
-$('useBtn').onclick=()=>{if(currentFloor===0&&nearObj?.type==='terminal')useTerminal();else inventoryUI.useSelected()};
-$('dropBtn').onclick=inventoryUI.dropSelected;
+
+const input=window.GameInput.createInput({
+ canvas,
+ $,
+
+ isRunning:()=>running,
+ isPaused:()=>paused,
+
+ getPointer:()=>pointer,
+ setPointer:value=>{pointer=value},
+ setMoveDir:value=>{moveDir=value},
+
+ getHidden:()=>hidden,
+ setHidden:value=>{hidden=value},
+
+ toast,
+ resetGame,
+ pause,
+ openInventory,
+
+ investigate:inventoryUI.investigate,
+ useSelected:inventoryUI.useSelected,
+ dropSelected:inventoryUI.dropSelected,
+ useTerminal,
+
+ getCurrentFloor:()=>currentFloor,
+ getNearObj:()=>nearObj
+});
+
+input.bind();
 let last=performance.now();function loop(now){let dt=Math.min((now-last)/1000,.05);last=now;update(dt);requestAnimationFrame(loop)}requestAnimationFrame(loop);draw();updateHud();
 })();
