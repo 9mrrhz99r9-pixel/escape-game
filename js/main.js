@@ -94,6 +94,32 @@ const gameFlow=window.GameFlow.createGameFlow({
 });
 
 const resetGame=gameFlow.resetGame;
+const updater=window.GameUpdate.createUpdater({
+ isRunning:()=>running,
+ isPaused:()=>paused,
+ getGameSeconds:()=>gameSeconds,
+ setGameSeconds:value=>{gameSeconds=value},
+ getFood:()=>food,
+ setFood:value=>{food=value},
+ getWater:()=>water,
+ setWater:value=>{water=value},
+ gameOver,
+ replenish,
+ toast,
+ getMoveAccum:()=>moveAccum,
+ setMoveAccum:value=>{moveAccum=value},
+ movePlayer,
+ getSystemOn:()=>systemOn,
+ getCurrentFloor:()=>currentFloor,
+ getPlayer:()=>player,
+ exitPos,
+ clearGame,
+ getEnemies:()=>enemies,
+ enemyStep,
+ isHidden:()=>hidden,
+ nearby,
+ updateHud
+});
 function getFloor(){return floors[currentFloor]}
 function nearby(){
  const f=getFloor();
