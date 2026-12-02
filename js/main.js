@@ -160,23 +160,7 @@ function enemyStep(e){
  });
 }
 
-function update(dt){
- if(!running||paused)return;
- gameSeconds+=dt;
-food=Math.max(0,food-dt*(100/900));
-water=Math.max(0,water-dt*(100/900));
- if(food<=0||water<=0){gameOver('食料または水分が尽きました');return}
- // one in-game day every 300 real seconds; replenish food/drink
- if(Math.floor(gameSeconds/300)>Math.floor((gameSeconds-dt)/300)){replenish();toast('食料・飲料水が補充されました')}
- moveAccum+=dt;if(moveAccum>=.20){moveAccum=0;movePlayer()}
- if(systemOn&&currentFloor===1&&player.x===exitPos.x&&player.y===exitPos.y){
- clearGame();
- return;
-}
-enemies.forEach(e=>{e.move+=dt;if(e.move>=.30){e.move=0;enemyStep(e)}});
- if(hidden){const e=enemies.find(x=>x.floor===currentFloor&&x.mode==='chase');if(e&&Math.abs(e.x-player.x)+Math.abs(e.y-player.y)===0)gameOver('隠れ場所まで怪異が来ました')}
- nearby();updateHud();
-}
+const update=updater.update;
 function replenish(){
  window.GameItems.replenish(
   floors,
