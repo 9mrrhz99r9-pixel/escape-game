@@ -35,6 +35,27 @@ let spawnSet=0,systemOn=false,exitPos={x:3,y:15},lastTick=0,moveAccum=0,moveDir=
 let replenishFoodCount=10,replenishWaterCount=10;
 let renderPlayerX=4,renderPlayerY=4;
 
+const renderer=window.GameRender.createRenderer(ctx,{
+ canvas,
+ $,
+ TILE,
+ dirs,
+ getFloor,
+ getPlayer:()=>player,
+ getEnemies:()=>enemies,
+ getCurrentFloor:()=>currentFloor,
+ isPaused:()=>paused,
+ isHidden:()=>hidden,
+ getSystemOn:()=>systemOn,
+ exitPos,
+ renderPosition:{
+  get x(){return renderPlayerX},
+  set x(value){renderPlayerX=value},
+  get y(){return renderPlayerY},
+  set y(value){renderPlayerY=value}
+ }
+});
+
 initMaps(floors);
 
 function resetGame(){
