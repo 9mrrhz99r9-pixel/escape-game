@@ -58,6 +58,69 @@ function createRenderer(ctx,options){
   ctx.strokeRect(px,py,TILE,TILE);
  }
 
+  // 店舗・施設
+ f.stores.forEach(s=>{
+  let px=s.x*TILE-ox,py=s.y*TILE-oy;
+  ctx.fillStyle='#b8c8c4';
+  ctx.font='10px sans-serif';
+  ctx.fillText(s.name,px,py+10);
+ });
+
+ f.objects.forEach(o=>{
+  let px=o.x*TILE-ox+8,py=o.y*TILE-oy+8;
+  ctx.fillStyle=o.type==='terminal'?'#d6a85f':'#9cabb0';
+  ctx.fillRect(px,py,16,16);
+  ctx.fillStyle='#23343b';
+  ctx.fillRect(px+4,py+4,8,8);
+ });
+
+ f.lockers.forEach(o=>{
+  ctx.fillStyle='#54717b';
+  ctx.fillRect(o.x*TILE-ox+4,o.y*TILE-oy+2,24,28);
+ });
+
+ f.stairs.forEach(o=>{
+  ctx.fillStyle='#c6a86e';
+  ctx.fillRect(o.x*TILE-ox+4,o.y*TILE-oy+4,24,24);
+  ctx.fillStyle='#18242a';
+  ctx.font='10px sans-serif';
+  ctx.fillText('⇅',o.x*TILE-ox+9,o.y*TILE-oy+19);
+ });
+
+ getEnemies().filter(e=>e.floor===getCurrentFloor()).forEach(e=>{
+  if(!isPaused()){
+   e.renderX+=(e.x-e.renderX)*.18;
+   e.renderY+=(e.y-e.renderY)*.18;
+  }
+  ctx.fillStyle='#a34d55';
+  ctx.beginPath();
+  ctx.arc(e.renderX*TILE-ox+16,e.renderY*TILE-oy+16,12,0,Math.PI*2);
+  ctx.fill();
+ });
+
+ if(!isHidden()){
+  ctx.fillStyle='#8bd3c7';
+  ctx.beginPath();
+  ctx.arc(renderPosition.x*TILE-ox+16,renderPosition.y*TILE-oy+16,10,0,Math.PI*2);
+  ctx.fill();
+
+  let d=dirs[player.dir];
+  ctx.strokeStyle='#14262c';
+  ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(renderPosition.x*TILE-ox+16,renderPosition.y*TILE-oy+16);
+  ctx.lineTo(renderPosition.x*TILE-ox+16+d.x*9,renderPosition.y*TILE-oy+16+d.y*9);
+  ctx.stroke();
+ }
+
+ if(getCurrentFloor()===1){
+  ctx.fillStyle=getSystemOn()?'#8bd3c7':'#8a9ba0';
+  ctx.fillRect(exitPos.x*TILE-ox,exitPos.y*TILE-oy,32,8);
+ }
+
+ requestAnimationFrame(draw);
+ }
+
  return {draw};
 }
 
