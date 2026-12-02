@@ -115,7 +115,7 @@ function updateHud(){
  const minutes=Math.floor(gameSeconds/12.5),total=8*60+minutes,h=Math.floor(total/60)%24,m=total%60,ampm=h<12?'AM':'PM',hh=h%12||12;
  $('clock').textContent=`${ampm} ${hh}:${String(m).padStart(2,'0')}`;
 }
-function gameOver(reason){running=false;hidden=false;showPanel('GAME OVER',`<p>${reason}</p><p>生存時間：${formatTime(gameSeconds)}</p><button class="big" id="toTitle">タイトルへ戻る</button><button class="big" id="retry">リトライ</button>`);bindEnd(resetGame)
+function gameOver(reason){running=false;hidden=false;showPanel('GAME OVER',`<p>${reason}</p><p>生存時間：${formatTime(gameSeconds)}</p><button class="big" id="toTitle">タイトルへ戻る</button><button class="big" id="retry">リトライ</button>`);bindEnd(resetGame)}
 function clearGame(){running=false;showPanel('GAME CLEAR',`<p>脱出成功</p><p>クリア時間：${formatTime(gameSeconds)}</p><button class="big" id="toTitle">タイトルへ戻る</button><button class="big" id="retry">リトライ</button>`);bindEnd(resetGame)}
 function formatTime(s){return `${Math.floor(s/60)}分${Math.floor(s%60)}秒`}
 const inventoryUI=window.GameInventory.createInventory({
