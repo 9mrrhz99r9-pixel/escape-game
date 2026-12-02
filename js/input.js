@@ -16,6 +16,7 @@ function createInput(options){
   resetGame,
   pause,
   openInventory,
+  hideInLocker,
   investigate,
   useSelected,
   dropSelected,
