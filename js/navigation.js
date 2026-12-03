@@ -20,6 +20,25 @@ function createNavigation(options){
   setNearStair
  }=options;
 
+ function nearby(){
+  const f=getFloor();
+  const player=getPlayer();
+
+  const nearObj=nearest(f.objects,player.x,player.y,1.5);
+  const nearLocker=nearest(f.lockers,player.x,player.y,1.2);
+  const nearStair=nearest(f.stairs,player.x,player.y,1.5);
+
+  setNearObj(nearObj);
+  setNearLocker(nearLocker);
+  setNearStair(nearStair);
+
+  $('investigateBtn').disabled=!nearObj;
+  $('hideBtn').disabled=!nearLocker||getHidden();
+  $('floorBtn').disabled=!nearStair||getHidden();
+  $('pickupBtn').disabled=true;
+  $('useBtn').disabled=!(getCurrentFloor()===0&&nearObj?.type==='terminal')&&(getSelected()<0||!getInventory()[getSelected()]);
+ }
+
  function setFloor(level){
   setCurrentFloor(level);
 
