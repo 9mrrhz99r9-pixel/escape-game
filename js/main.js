@@ -120,7 +120,6 @@ const gameFlow=window.GameFlow.createGameFlow({
   replenishWaterCount=waterCount;
  },
 
- setLastTick:value=>{lastTick=value},
  setRunning:value=>{running=value}
 });
 
