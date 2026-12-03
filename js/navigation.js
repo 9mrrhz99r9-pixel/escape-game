@@ -71,7 +71,7 @@ function createNavigation(options){
   else setFloor(2);
  }
 
- return {setFloor,interactFloor};
+  return {setFloor,interactFloor,nearby};
 }
 
 window.GameNavigation={createNavigation};
