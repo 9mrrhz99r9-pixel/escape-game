@@ -148,17 +148,31 @@ function draw(ctx,key,x,y,w,h,fallback){
  const img=get(key);
  const size=assetSizes[key];
 
- if(img){
+  if(img){
   const drawW=size?.width||w;
   const drawH=size?.height||h;
 
+  let finalW=drawW;
+  let finalH=drawH;
+
+  if(key==='shelf'){
+   const scale=Math.min(
+    drawW/img.naturalWidth,
+    drawH/img.naturalHeight
+   );
+
+   finalW=img.naturalWidth*scale;
+   finalH=img.naturalHeight*scale;
+  }
+
   ctx.drawImage(
    img,
-   x+(w-drawW)/2,
-   y+(h-drawH)/2,
-   drawW,
-   drawH
+   x+(w-finalW)/2,
+   y+(h-finalH)/2,
+   finalW,
+   finalH
   );
+
   return true;
  }
 
