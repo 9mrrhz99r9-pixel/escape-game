@@ -86,15 +86,24 @@ function createRenderer(ctx,options){
  f.objects.forEach(o=>{
   let px=o.x*TILE-ox+8,py=o.y*TILE-oy+8;
 
+  
   if(o.type==='drop'){
-   ctx.save();
-   ctx.shadowColor='#ffe66d';
-   ctx.shadowBlur=12;
-   ctx.fillStyle='#ffe66d';
-   ctx.fillRect(px+4,py+4,8,8);
-   ctx.restore();
+   window.GameAssets.draw(
+    ctx,'item',
+    o.x*TILE-ox,o.y*TILE-oy,
+    TILE,TILE,
+    (ctx,x,y)=>{
+     ctx.save();
+     ctx.shadowColor='#ffe66d';
+     ctx.shadowBlur=12;
+     ctx.fillStyle='#ffe66d';
+     ctx.fillRect(x+12,y+12,8,8);
+     ctx.restore();
+    }
+   );
    return;
   }
+
 
   
   const objectKey={
