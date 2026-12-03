@@ -190,7 +190,17 @@ function nearest(list,x,y,max=1.5){
  let best=null,dist=max;
 
  for(const o of list){
-  let d=Math.abs(o.x-x)+Math.abs(o.y-y);
+  const width=o.type==='shelf'?2:1;
+
+  const nearestX=Math.max(
+   o.x,
+   Math.min(x,o.x+width-1)
+  );
+
+  const d=
+   Math.abs(nearestX-x)+
+   Math.abs(o.y-y);
+
   if(d<=dist){
    dist=d;
    best=o;
