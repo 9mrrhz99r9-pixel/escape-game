@@ -96,10 +96,29 @@ function createRenderer(ctx,options){
    return;
   }
 
-  ctx.fillStyle=o.type==='terminal'?'#d6a85f':'#9cabb0';
-  ctx.fillRect(px,py,16,16);
-  ctx.fillStyle='#23343b';
-  ctx.fillRect(px+4,py+4,8,8);
+  
+  const objectKey={
+   shelf:'shelf',
+   cabinet:'cabinet',
+   desk:'desk',
+   terminal:'terminal'
+  }[o.type]||'object';
+
+  window.GameAssets.draw(
+   ctx,
+   objectKey,
+   o.x*TILE-ox,
+   o.y*TILE-oy,
+   TILE,
+   TILE,
+   (ctx,x,y,w,h)=>{
+    ctx.fillStyle=o.type==='terminal'?'#d6a85f':'#9cabb0';
+    ctx.fillRect(x+8,y+8,16,16);
+    ctx.fillStyle='#23343b';
+    ctx.fillRect(x+12,y+12,8,8);
+   }
+  );
+
 });
 
  f.lockers.forEach(o=>{
