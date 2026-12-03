@@ -62,6 +62,9 @@ const assetGroups={
   'terminal',
   'object'
  ],
+ signs:[
+  'sign'
+ ],
 
  facilities:[
   'locker',
