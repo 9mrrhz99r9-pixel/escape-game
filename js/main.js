@@ -92,7 +92,10 @@ const gameFlow=window.GameFlow.createGameFlow({
  spawnPatterns,
  $,
  toast,
- hidePanel,
+  hidePanel,
+ showPanel,
+ formatTime,
+ bindEnd,
 
  setCurrentFloor:value=>{currentFloor=value},
  setFood:value=>{food=value},
