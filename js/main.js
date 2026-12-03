@@ -287,8 +287,9 @@ const input=window.GameInput.createInput({
  dropSelected:inventoryUI.dropSelected,
  useTerminal,
 
- getCurrentFloor:()=>currentFloor,
- getNearObj:()=>nearObj
+getCurrentFloor:()=>currentFloor,
+getNearObj:()=>nearObj,
+tapAction
 });
 
 input.bind();
