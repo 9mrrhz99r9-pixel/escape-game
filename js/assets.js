@@ -37,6 +37,7 @@ const assetList={
  desk:'assets/desk.png',
  terminal:'assets/terminal.png',
  object:'assets/object.png',
+ sign:'assets/sign.png',
 
  locker:'assets/locker.png',
  stairs:'assets/stairs.png',
