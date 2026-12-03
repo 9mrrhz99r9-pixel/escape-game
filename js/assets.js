@@ -50,7 +50,12 @@ const assetList={
  enemy:'assets/enemy.png',
  player:'assets/player.png',
 
- item:'assets/item.png'
+  food:'assets/food.png',
+ water:'assets/water.png',
+ part0:'assets/part0.png',
+ part1:'assets/part1.png',
+ part2:'assets/part2.png',
+ part3:'assets/part3.png'
 };
 
 const assetGroups={
