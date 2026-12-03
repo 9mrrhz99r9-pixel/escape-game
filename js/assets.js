@@ -128,7 +128,8 @@ window.GameAssets={
  get,
  draw,
  TILE_SIZE,
- assetSizes
+ assetSizes,
+ assetGroups
 };
 
 })();
