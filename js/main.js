@@ -150,9 +150,7 @@ nearStair=nearest(f.stairs,player.x,player.y,1.5);
  $('pickupBtn').disabled=true;
  $('useBtn').disabled=!(currentFloor===0&&nearObj?.type==='terminal')&&(selected<0||!inventory[selected]);
 }
-function setFloor(level){
- currentFloor=level;player.floor=level;const f=getFloor();const st=f.stairs[0];player.x=st.x;player.y=st.y+1;player.step=0;renderPlayerX=player.x;renderPlayerY=player.y;toast(level===0?'B1 防災センター':floorNames[level]+'へ移動');nearby();
-}
+
 function movePlayer(){
  window.GamePlayer.movePlayer({
   moveDir,
@@ -224,10 +222,6 @@ function useTerminal(){
  if(!have){toast('今は動かない');return}
  for(let i=0;i<4;i++){let n=inventory.indexOf('part'+i);if(n>=0)inventory[n]=null}
  systemOn=true;toast('防災システムが起動した。1F正面入口へ向かおう');
-}
-function interactFloor(){
- if(!nearStair)return;
- if(currentFloor===0)setFloor(1);else if(currentFloor===1)setFloor(nearStair.y<getFloor().h/2?2:0);else if(currentFloor===2)setFloor(nearStair.y<getFloor().h/2?3:1);else setFloor(2);
 }
 
 const draw=renderer.draw;
