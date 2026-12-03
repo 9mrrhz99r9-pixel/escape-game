@@ -17,6 +17,7 @@ function createGameFlow(options){
   setGameSeconds,
   setInventory,
   getStorage,
+  getGameSeconds,
   setStorage,
   setSelected,
   setSystemOn,
