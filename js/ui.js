@@ -74,7 +74,7 @@ function createPause(openInventory,isRunning,setPaused,setRunning){
  };
 }
 
- return {toast,showPanel,hidePanel,bindEnd,formatTime,updateHud};
+ return {toast,showPanel,hidePanel,bindEnd,formatTime,updateHud,createPause};
 }
 
 window.GameUI={createUI};
