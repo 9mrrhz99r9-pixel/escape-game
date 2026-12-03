@@ -94,6 +94,18 @@ function walkable(f,x,y){
 
 function addObject(f,x,y,type='shelf'){
  const width=type==='shelf'?2:1;
+if(type!=='terminal'){
+ const corridorX=Math.floor(f.w/2);
+ const corridorY=Math.floor(f.h/2);
+
+ for(let i=0;i<width;i++){
+  if(x+i===corridorX||y===corridorY)return;
+ }
+
+ if(f.lockers.some(o=>
+  o.y===y&&x<=o.x&&o.x<x+width
+ ))return;
+}
 
  if(!Array.from({length:width},(_,i)=>
   walkable(f,x+i,y)
