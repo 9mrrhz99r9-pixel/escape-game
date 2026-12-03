@@ -18,6 +18,8 @@ function createRenderer(ctx,options){
   renderPosition
  }=options;
 
+ let lastDrawTime=performance.now();
+
  function draw(){
  const r=$('view').getBoundingClientRect();
  const dpr=Math.min(devicePixelRatio||1,2);
