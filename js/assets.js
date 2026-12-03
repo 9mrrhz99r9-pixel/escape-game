@@ -154,6 +154,15 @@ function draw(ctx,key,x,y,w,h,fallback){
 
   let finalW=drawW;
   let finalH=drawH;
+  
+  if(key==='shelf'){
+ const scale=Math.min(
+  (drawW-8)/img.naturalWidth,
+  drawH/img.naturalHeight
+ );
+ finalW=img.naturalWidth*scale;
+ finalH=img.naturalHeight*scale;
+}
 
   ctx.drawImage(
    img,
