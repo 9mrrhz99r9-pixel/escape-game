@@ -74,11 +74,22 @@ function createRenderer(ctx,options){
 
  f.objects.forEach(o=>{
   let px=o.x*TILE-ox+8,py=o.y*TILE-oy+8;
+
+  if(o.type==='drop'){
+   ctx.save();
+   ctx.shadowColor='#ffe66d';
+   ctx.shadowBlur=12;
+   ctx.fillStyle='#ffe66d';
+   ctx.fillRect(px+4,py+4,8,8);
+   ctx.restore();
+   return;
+  }
+
   ctx.fillStyle=o.type==='terminal'?'#d6a85f':'#9cabb0';
   ctx.fillRect(px,py,16,16);
   ctx.fillStyle='#23343b';
   ctx.fillRect(px+4,py+4,8,8);
- });
+});
 
  f.lockers.forEach(o=>{
   ctx.fillStyle='#54717b';
