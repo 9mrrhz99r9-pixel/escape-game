@@ -104,7 +104,7 @@ function createGameFlow(options){
   bindEnd(resetGame);
  }
 
- return {resetGame};
+  return {resetGame,gameOver,clearGame};
 
 }
 
