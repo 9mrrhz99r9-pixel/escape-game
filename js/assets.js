@@ -102,6 +102,14 @@ function validateAssets(){
    console.warn('画像未登録:',key);
   }
  });
+
+ Object.entries(assetGroups).forEach(([group,keys])=>{
+  keys.forEach(key=>{
+   if(!assetList[key]){
+    console.warn('分類先の画像未登録:',group,key);
+   }
+  });
+ });
 }
 
 function loadAll(){
