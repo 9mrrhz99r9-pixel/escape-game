@@ -159,7 +159,7 @@ function draw(ctx,key,x,y,w,h,fallback){
  ctx.drawImage(
   img,
   0,17,1336,983,
-  x,y,64,32
+ x-16,y,64,32
  );
  return true;
 }
