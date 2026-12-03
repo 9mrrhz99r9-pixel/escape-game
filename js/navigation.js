@@ -17,7 +17,7 @@ function createNavigation(options){
   getInventory,
   setNearObj,
   setNearLocker,
-  setNearStair
+  setNearStair,
   getNearStair,
  }=options;
 
