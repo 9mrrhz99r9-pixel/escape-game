@@ -52,7 +52,7 @@ function updateHud(floorName,food,water,gameSeconds){
  $('clock').textContent=`${ampm} ${hh}:${String(m).padStart(2,'0')}`;
 }
 
- return {toast,showPanel,hidePanel,bindEnd,formatTime};
+ return {toast,showPanel,hidePanel,bindEnd,formatTime,updateHud};
 }
 
 window.GameUI={createUI};
