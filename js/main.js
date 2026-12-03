@@ -228,7 +228,15 @@ const locker=window.GameInteractions.createLocker({
  toast
 });
 const hideInLocker=locker.hideInLocker;
-function useTerminal(){
+
+const terminal=window.GameInteractions.createTerminal({
+ partNames,
+ getInventory:()=>inventory,
+ setInventory:value=>{inventory=value},
+ setSystemOn:value=>{systemOn=value},
+ toast
+});
+const useTerminal=terminal.useTerminal;
  const have=partNames.every((_,i)=>inventory.includes('part'+i));
  if(!have){toast('今は動かない');return}
  for(let i=0;i<4;i++){let n=inventory.indexOf('part'+i);if(n>=0)inventory[n]=null}
