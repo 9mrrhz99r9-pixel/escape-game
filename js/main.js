@@ -147,17 +147,6 @@ const updater=window.GameUpdate.createUpdater({
  updateHud
 });
 function getFloor(){return floors[currentFloor]}
-function nearby(){
- const f=getFloor();
-nearObj=nearest(f.objects,player.x,player.y,1.5);
-nearLocker=nearest(f.lockers,player.x,player.y,1.2);
-nearStair=nearest(f.stairs,player.x,player.y,1.5);
- $('investigateBtn').disabled=!nearObj;
- $('hideBtn').disabled=!nearLocker||hidden;
- $('floorBtn').disabled=!nearStair||hidden;
- $('pickupBtn').disabled=true;
- $('useBtn').disabled=!(currentFloor===0&&nearObj?.type==='terminal')&&(selected<0||!inventory[selected]);
-}
 
 function movePlayer(){
  window.GamePlayer.movePlayer({
