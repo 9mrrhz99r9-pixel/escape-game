@@ -29,7 +29,7 @@ function createInput(options){
 
  let pointerDownAt=0;
  let hasMoved=false;
- const longPressTime=200;
+ const longPressTime=120;
 
  function bind(){
     canvas.addEventListener('pointerdown',e=>{
