@@ -3,6 +3,29 @@
 
 const images={};
 
+
+const TILE_SIZE=32;
+
+const assetSizes={
+ floor:{width:32,height:32},
+ wall:{width:32,height:32},
+ atrium:{width:32,height:32},
+
+ shelf:{width:32,height:32},
+ cabinet:{width:32,height:32},
+ desk:{width:32,height:32},
+ terminal:{width:32,height:32},
+ object:{width:32,height:32},
+
+ locker:{width:32,height:32},
+ stairs:{width:32,height:32},
+
+ enemy:{width:64,height:64},
+ player:{width:32,height:32},
+
+ item:{width:32,height:32}
+};
+
 const assetList={
  floor:'assets/floor.png',
  wall:'assets/wall.png',
@@ -63,7 +86,9 @@ window.GameAssets={
  load,
  loadAll,
  get,
- draw
+ draw,
+ TILE_SIZE,
+ assetSizes
 };
 
 })();
