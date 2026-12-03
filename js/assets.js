@@ -1,8 +1,29 @@
 
+
 (()=>{
 'use strict';
 
 const images={};
+
+const assetList={
+ floor:'assets/floor.png',
+ wall:'assets/wall.png',
+ atrium:'assets/atrium.png',
+
+ shelf:'assets/shelf.png',
+ cabinet:'assets/cabinet.png',
+ desk:'assets/desk.png',
+ terminal:'assets/terminal.png',
+ object:'assets/object.png',
+
+ locker:'assets/locker.png',
+ stairs:'assets/stairs.png',
+
+ enemy:'assets/enemy.png',
+ player:'assets/player.png',
+
+ item:'assets/item.png'
+};
 
 function load(key,src){
  const img=new Image();
@@ -16,6 +37,12 @@ function load(key,src){
  };
 
  img.src=src;
+}
+
+function loadAll(){
+ Object.entries(assetList).forEach(([key,src])=>{
+  load(key,src);
+ });
 }
 
 function get(key){
@@ -36,6 +63,7 @@ function draw(ctx,key,x,y,w,h,fallback){
 
 window.GameAssets={
  load,
+ loadAll,
  get,
  draw
 };
