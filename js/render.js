@@ -21,6 +21,9 @@ function createRenderer(ctx,options){
  let lastDrawTime=performance.now();
 
  function draw(){
+ const now=performance.now();
+ const dt=Math.min((now-lastDrawTime)/1000,0.05);
+ lastDrawTime=now;
  const r=$('view').getBoundingClientRect();
  const dpr=Math.min(devicePixelRatio||1,2);
 
@@ -39,8 +42,9 @@ function createRenderer(ctx,options){
 
  const player=getPlayer();
 
- renderPosition.x+=(player.x-renderPosition.x)*Math.min(1,0.22);
- renderPosition.y+=(player.y-renderPosition.y)*Math.min(1,0.22);
+  const playerStep=5*dt;
+ renderPosition.x+=Math.sign(player.x-renderPosition.x)*Math.min(Math.abs(player.x-renderPosition.x),playerStep);
+ renderPosition.y+=Math.sign(player.y-renderPosition.y)*Math.min(Math.abs(player.y-renderPosition.y),playerStep);
 
  const ox=renderPosition.x*TILE-r.width/2;
  const oy=renderPosition.y*TILE-r.height/2;
@@ -91,8 +95,9 @@ function createRenderer(ctx,options){
 
  getEnemies().filter(e=>e.floor===getCurrentFloor()).forEach(e=>{
   if(!isPaused()){
-   e.renderX+=(e.x-e.renderX)*.18;
-   e.renderY+=(e.y-e.renderY)*.18;
+  const enemyStep=3.333*dt;
+   e.renderX+=Math.sign(e.x-e.renderX)*Math.min(Math.abs(e.x-e.renderX),enemyStep);
+   e.renderY+=Math.sign(e.y-e.renderY)*Math.min(Math.abs(e.y-e.renderY),enemyStep);
   }
   ctx.fillStyle='#a34d55';
   ctx.beginPath();
