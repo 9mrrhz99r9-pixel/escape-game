@@ -18,6 +18,7 @@ function createNavigation(options){
   setNearObj,
   setNearLocker,
   setNearStair
+  getNearStair,
  }=options;
 
  function nearby(){
