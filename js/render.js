@@ -156,10 +156,19 @@ function createRenderer(ctx,options){
    e.renderX+=Math.sign(e.x-e.renderX)*Math.min(Math.abs(e.x-e.renderX),enemyStep);
    e.renderY+=Math.sign(e.y-e.renderY)*Math.min(Math.abs(e.y-e.renderY),enemyStep);
   }
-  ctx.fillStyle='#a34d55';
-  ctx.beginPath();
-  ctx.arc(e.renderX*TILE-ox+16,e.renderY*TILE-oy+16,12,0,Math.PI*2);
-  ctx.fill();
+  
+  window.GameAssets.draw(
+   ctx,'enemy',
+   e.renderX*TILE-ox,e.renderY*TILE-oy,
+   TILE,TILE,
+   (ctx,x,y)=>{
+    ctx.fillStyle='#a34d55';
+    ctx.beginPath();
+    ctx.arc(x+16,y+16,12,0,Math.PI*2);
+    ctx.fill();
+   }
+  );
+
  });
 
  if(!isHidden()){
