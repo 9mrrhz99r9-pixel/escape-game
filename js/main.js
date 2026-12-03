@@ -68,13 +68,21 @@ const navigation=window.GameNavigation.createNavigation({
   renderPlayerX=x;
   renderPlayerY=y;
  },
- toast,
- nearby,
+  toast,
+ $,
+ nearest,
+ getHidden:()=>hidden,
+ getSelected:()=>selected,
+ getInventory:()=>inventory,
+ setNearObj:value=>{nearObj=value},
+ setNearLocker:value=>{nearLocker=value},
+ setNearStair:value=>{nearStair=value},
  getNearStair:()=>nearStair
 });
 
 const setFloor=navigation.setFloor;
 const interactFloor=navigation.interactFloor;
+const nearby=navigation.nearby;
 
 const gameFlow=window.GameFlow.createGameFlow({
  floors,
