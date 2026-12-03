@@ -235,6 +235,7 @@ const input=window.GameInput.createInput({
  pause,
  openInventory,
  hideInLocker,
+ interactFloor,
 
  investigate:inventoryUI.investigate,
  useSelected:inventoryUI.useSelected,
