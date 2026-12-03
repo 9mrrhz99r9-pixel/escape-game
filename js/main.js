@@ -263,6 +263,8 @@ const tapAction=()=>{
 
 const draw=renderer.draw;
 
+window.GameAssets.loadAll();
+
 let pointer=null;
 
 const input=window.GameInput.createInput({
