@@ -90,6 +90,20 @@ function load(key,src){
  img.src=src;
 }
 
+function validateAssets(){
+ Object.keys(assetList).forEach(key=>{
+  if(!assetSizes[key]){
+   console.warn('サイズ未登録:',key);
+  }
+ });
+
+ Object.keys(assetSizes).forEach(key=>{
+  if(!assetList[key]){
+   console.warn('画像未登録:',key);
+  }
+ });
+}
+
 function loadAll(){
  Object.entries(assetList).forEach(([key,src])=>{
   load(key,src);
