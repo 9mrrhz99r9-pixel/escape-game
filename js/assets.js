@@ -33,11 +33,11 @@ const assetSizes={
 };
 
 const assetList={
- floor:'assets/floor.png',
+ floor:'assets/reference/floor.PNG',
  wall:'assets/wall.png',
  atrium:'assets/atrium.png',
 
- shelf:'assets/shelf.png',
+ shelf:'assets/reference/shelf.PNG',
  cabinet:'assets/cabinet.png',
  desk:'assets/desk.png',
  terminal:'assets/terminal.png',
