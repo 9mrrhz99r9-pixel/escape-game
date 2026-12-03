@@ -103,7 +103,7 @@ f.stores.forEach(s=>{
   
   if(o.type==='drop'){
    window.GameAssets.draw(
-    ctx,'item',
+    ctx,o.item,
     o.x*TILE-ox,o.y*TILE-oy,
     TILE,TILE,
     (ctx,x,y)=>{
