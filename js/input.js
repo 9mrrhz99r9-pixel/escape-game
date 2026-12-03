@@ -40,7 +40,7 @@ function createInput(options){
    const dx=e.clientX-pointer.x;
    const dy=e.clientY-pointer.y;
 
-   if(Math.hypot(dx,dy)>12){
+   if(Math.hypot(dx,dy)>6){
     setMoveDir(
      Math.abs(dx)>Math.abs(dy)
       ?(dx>0?'right':'left')
