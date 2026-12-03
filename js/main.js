@@ -127,6 +127,9 @@ const gameFlow=window.GameFlow.createGameFlow({
 });
 
 const resetGame=gameFlow.resetGame;
+const gameOver=gameFlow.gameOver;
+const clearGame=gameFlow.clearGame;
+
 const updater=window.GameUpdate.createUpdater({
  isRunning:()=>running,
  isPaused:()=>paused,
