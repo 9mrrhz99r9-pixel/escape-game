@@ -192,8 +192,6 @@ function replenish(){
  );
 }
 
-function gameOver(reason){running=false;hidden=false;showPanel('GAME OVER',`<p>${reason}</p><p>生存時間：${formatTime(gameSeconds)}</p><button class="big" id="toTitle">タイトルへ戻る</button><button class="big" id="retry">リトライ</button>`);bindEnd(resetGame)}
-function clearGame(){running=false;showPanel('GAME CLEAR',`<p>脱出成功</p><p>クリア時間：${formatTime(gameSeconds)}</p><button class="big" id="toTitle">タイトルへ戻る</button><button class="big" id="retry">リトライ</button>`);bindEnd(resetGame)}
 const inventoryUI=window.GameInventory.createInventory({
  $,
  itemDefs,
