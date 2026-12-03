@@ -75,8 +75,6 @@ const navigation=window.GameNavigation.createNavigation({
  getHidden:()=>hidden,
  getSelected:()=>selected,
  getInventory:()=>inventory,
- getPlayer:()=>player,
- getFloor,
  setNearObj:value=>{nearObj=value},
  setNearLocker:value=>{nearLocker=value},
  setNearStair:value=>{nearStair=value},
@@ -196,6 +194,8 @@ const inventoryUI=window.GameInventory.createInventory({
  itemDefs,
 
  getInventory:()=>inventory,
+ getPlayer:()=>player,
+ getFloor,
  getStorage:()=>storage,
  getSelected:()=>selected,
  getNearObj:()=>nearObj,
