@@ -93,8 +93,25 @@ function walkable(f,x,y){
 }
 
 function addObject(f,x,y,type='shelf'){
- if(walkable(f,x,y))
-  f.objects.push({x,y,type,checked:false,item:null});
+ const width=type==='shelf'?2:1;
+
+ if(!Array.from({length:width},(_,i)=>
+  walkable(f,x+i,y)
+ ).every(Boolean))return;
+
+ const overlaps=f.objects.some(o=>{
+  const otherWidth=o.type==='shelf'?2:1;
+
+  return y===o.y&&
+   x<o.x+otherWidth&&
+   x+width>o.x;
+ });
+
+ if(overlaps)return;
+
+ f.objects.push({
+  x,y,type,checked:false,item:null
+ });
 }
 
 function bfs(f,start,goal){
