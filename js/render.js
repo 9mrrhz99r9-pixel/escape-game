@@ -132,7 +132,7 @@ f.stores.forEach(s=>{
    objectKey,
    o.x*TILE-ox,
    o.y*TILE-oy,
-   TILE,
+   objectKey==='shelf'?TILE*2:TILE,
    TILE,
    (ctx,x,y,w,h)=>{
     ctx.fillStyle=o.type==='terminal'?'#d6a85f':'#9cabb0';
