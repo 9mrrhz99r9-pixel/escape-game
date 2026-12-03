@@ -237,11 +237,6 @@ const terminal=window.GameInteractions.createTerminal({
  toast
 });
 const useTerminal=terminal.useTerminal;
- const have=partNames.every((_,i)=>inventory.includes('part'+i));
- if(!have){toast('今は動かない');return}
- for(let i=0;i<4;i++){let n=inventory.indexOf('part'+i);if(n>=0)inventory[n]=null}
- systemOn=true;toast('防災システムが起動した。1F正面入口へ向かおう');
-}
 
 const draw=renderer.draw;
 
