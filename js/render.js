@@ -171,13 +171,23 @@ function createRenderer(ctx,options){
 
  });
 
+ 
  if(!isHidden()){
-  ctx.fillStyle='#8bd3c7';
-  ctx.beginPath();
-  ctx.arc(renderPosition.x*TILE-ox+16,renderPosition.y*TILE-oy+16,10,0,Math.PI*2);
-  ctx.fill();
+  window.GameAssets.draw(
+   ctx,'player',
+   renderPosition.x*TILE-ox,
+   renderPosition.y*TILE-oy,
+   TILE,TILE,
+   (ctx,x,y)=>{
+    ctx.fillStyle='#8bd3c7';
+    ctx.beginPath();
+    ctx.arc(x+16,y+16,10,0,Math.PI*2);
+    ctx.fill();
+   }
+  );
 
   let d=dirs[player.dir];
+
   ctx.strokeStyle='#14262c';
   ctx.lineWidth=3;
   ctx.beginPath();
