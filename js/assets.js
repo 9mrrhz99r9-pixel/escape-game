@@ -24,7 +24,12 @@ const assetSizes={
  enemy:{width:64,height:64},
  player:{width:32,height:32},
 
- item:{width:32,height:32}
+  food:{width:32,height:32},
+ water:{width:32,height:32},
+ part0:{width:32,height:32},
+ part1:{width:32,height:32},
+ part2:{width:32,height:32},
+ part3:{width:32,height:32}
 };
 
 const assetList={
