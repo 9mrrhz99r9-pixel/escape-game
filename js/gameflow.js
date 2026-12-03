@@ -27,7 +27,6 @@ function createGameFlow(options){
   setEnemies,
   setRenderPosition,
   setReplenishCounts,
-  setLastTick,
   setRunning
  }=options;
 
@@ -84,7 +83,6 @@ function createGameFlow(options){
   const itemCounts=window.GameItems.initializeItems(floors);
   setReplenishCounts(itemCounts.foodCount,itemCounts.waterCount);
 
-  setLastTick(performance.now());
   setRunning(true);
   hidePanel();
   $('titleScreen').style.display='none';
