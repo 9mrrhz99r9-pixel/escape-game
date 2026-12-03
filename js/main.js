@@ -103,6 +103,7 @@ const gameFlow=window.GameFlow.createGameFlow({
  setGameSeconds:value=>{gameSeconds=value},
  setInventory:value=>{inventory=value},
  getStorage:()=>storage,
+ getGameSeconds:()=>gameSeconds,
  setStorage:value=>{storage=value},
  setSelected:value=>{selected=value},
  setSystemOn:value=>{systemOn=value},
