@@ -46,6 +46,36 @@ const assetList={
  item:'assets/item.png'
 };
 
+const assetGroups={
+ tiles:[
+  'floor',
+  'wall',
+  'atrium'
+ ],
+
+ furniture:[
+  'shelf',
+  'cabinet',
+  'desk',
+  'terminal',
+  'object'
+ ],
+
+ facilities:[
+  'locker',
+  'stairs'
+ ],
+
+ characters:[
+  'player',
+  'enemy'
+ ],
+
+ items:[
+  'item'
+ ]
+};
+
 function load(key,src){
  const img=new Image();
 
