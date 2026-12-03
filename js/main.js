@@ -19,6 +19,9 @@ const showPanel=ui.showPanel;
 const hidePanel=ui.hidePanel;
 const bindEnd=ui.bindEnd;
 const formatTime=ui.formatTime;
+const updateHud=()=>{
+ ui.updateHud(floorNames[currentFloor],food,water,gameSeconds);
+};
 const floors={};
 const {
  makeFloor,
