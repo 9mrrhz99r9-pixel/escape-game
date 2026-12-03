@@ -3,13 +3,15 @@
 'use strict';
 
 function initializeItems(floors){
- // Reset discoveries
- Object.values(floors).forEach(f=>
+  // Reset discoveries and remove dropped items
+ Object.values(floors).forEach(f=>{
+  f.objects=f.objects.filter(o=>o.type!=='drop');
+
   f.objects.forEach(o=>{
    o.checked=false;
    o.item=null;
-  })
- );
+  });
+ });
 
  // Place four unique parts
  const candidates=[];
