@@ -11,7 +11,7 @@ const assetSizes={
  wall:{width:32,height:32},
  atrium:{width:32,height:32},
 
- shelf:{width:32,height:32},
+ shelf:{width:64,height:32},
  cabinet:{width:32,height:32},
  desk:{width:32,height:32},
  terminal:{width:32,height:32},
