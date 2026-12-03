@@ -217,7 +217,12 @@ const pause=ui.createPause(
  value=>{paused=value},
  value=>{running=value}
 );
-function hideInLocker(){if(!nearLocker)return;hidden=true;toast('ロッカーに隠れた — 移動入力で出る');}
+const locker=window.GameInteractions.createLocker({
+ getNearLocker:()=>nearLocker,
+ setHidden:value=>{hidden=value},
+ toast
+});
+const hideInLocker=locker.hideInLocker;
 function useTerminal(){
  const have=partNames.every((_,i)=>inventory.includes('part'+i));
  if(!have){toast('今は動かない');return}
