@@ -58,6 +58,24 @@ const renderer=window.GameRender.createRenderer(ctx,{
 
 initMaps(floors);
 
+const navigation=window.GameNavigation.createNavigation({
+ getCurrentFloor:()=>currentFloor,
+ setCurrentFloor:value=>{currentFloor=value},
+ getPlayer:()=>player,
+ getFloor,
+ floorNames,
+ setRenderPosition:(x,y)=>{
+  renderPlayerX=x;
+  renderPlayerY=y;
+ },
+ toast,
+ nearby,
+ getNearStair:()=>nearStair
+});
+
+const setFloor=navigation.setFloor;
+const interactFloor=navigation.interactFloor;
+
 const gameFlow=window.GameFlow.createGameFlow({
  floors,
  spawnPatterns,
