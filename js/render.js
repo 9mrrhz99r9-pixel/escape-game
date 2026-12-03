@@ -121,18 +121,34 @@ function createRenderer(ctx,options){
 
 });
 
+ 
  f.lockers.forEach(o=>{
-  ctx.fillStyle='#54717b';
-  ctx.fillRect(o.x*TILE-ox+4,o.y*TILE-oy+2,24,28);
+  window.GameAssets.draw(
+   ctx,'locker',
+   o.x*TILE-ox,o.y*TILE-oy,
+   TILE,TILE,
+   (ctx,x,y)=>{
+    ctx.fillStyle='#54717b';
+    ctx.fillRect(x+4,y+2,24,28);
+   }
+  );
  });
 
  f.stairs.forEach(o=>{
-  ctx.fillStyle='#c6a86e';
-  ctx.fillRect(o.x*TILE-ox+4,o.y*TILE-oy+4,24,24);
-  ctx.fillStyle='#18242a';
-  ctx.font='10px sans-serif';
-  ctx.fillText('⇅',o.x*TILE-ox+9,o.y*TILE-oy+19);
+  window.GameAssets.draw(
+   ctx,'stairs',
+   o.x*TILE-ox,o.y*TILE-oy,
+   TILE,TILE,
+   (ctx,x,y)=>{
+    ctx.fillStyle='#c6a86e';
+    ctx.fillRect(x+4,y+4,24,24);
+    ctx.fillStyle='#18242a';
+    ctx.font='10px sans-serif';
+    ctx.fillText('⇅',x+9,y+19);
+   }
+  );
  });
+
 
  getEnemies().filter(e=>e.floor===getCurrentFloor()).forEach(e=>{
   if(!isPaused()){
