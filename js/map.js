@@ -182,6 +182,12 @@ function initMaps(floors){
 
  for(let l=1;l<=3;l++){
   const f=floors[l];
+  
+  f.lockers.push(
+ {x:5,y:Math.floor(f.h/2),used:0},
+ {x:f.w-6,y:Math.floor(f.h/2),used:0},
+ {x:Math.floor(f.w/2),y:4,used:0}
+);
 
   f.stores.forEach(s=>{
    const cx=s.x+Math.floor(s.w/2);
@@ -196,12 +202,6 @@ if(cy===Math.floor(f.h/2)){
  if(s.h>4)addObject(f,cx,cy+1,'desk');
 }
   });
-
-  f.lockers.push(
-   {x:5,y:Math.floor(f.h/2),used:0},
-   {x:f.w-6,y:Math.floor(f.h/2),used:0},
-   {x:Math.floor(f.w/2),y:4,used:0}
-  );
 
   f.patrol=[
    {x:4,y:4},
