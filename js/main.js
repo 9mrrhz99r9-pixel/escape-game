@@ -238,6 +238,10 @@ const terminal=window.GameInteractions.createTerminal({
 const useTerminal=terminal.useTerminal;
 
 const tapAction=()=>{
+   if(nearLocker&&!hidden){
+  hideInLocker();
+  return;
+ }
  if(nearObj){
   if(currentFloor===0&&nearObj.type==='terminal'){
    useTerminal();
