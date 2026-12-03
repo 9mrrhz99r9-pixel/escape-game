@@ -173,12 +173,16 @@ function initMaps(floors){
 
   f.stores.forEach(s=>{
    const cx=s.x+Math.floor(s.w/2);
-   const cy=s.y+Math.floor(s.h/2);
+const cy=s.y+Math.floor(s.h/2);
 
-   addObject(f,cx,cy,'shelf');
+if(cy===Math.floor(f.h/2)){
+ addObject(f,cx,cy-1,'shelf');
+}else{
+ addObject(f,cx,cy,'shelf');
 
-   if(s.w>5)addObject(f,cx+2,cy,'cabinet');
-   if(s.h>4)addObject(f,cx,cy+1,'desk');
+ if(s.w>5)addObject(f,cx+2,cy,'cabinet');
+ if(s.h>4)addObject(f,cx,cy+1,'desk');
+}
   });
 
   f.lockers.push(
