@@ -52,16 +52,16 @@ function updateHud(floorName,food,water,gameSeconds){
  $('clock').textContent=`${ampm} ${hh}:${String(m).padStart(2,'0')}`;
 }
 
-function createPause(openInventory,isRunning,setRunning){
+function createPause(openInventory,isRunning,setPaused,setRunning){
  return function pause(){
   if(!isRunning())return;
 
-  setRunning(true);
+  setPaused(true);
   showPanel('PAUSE',`<button class="big" id="resume">再開</button><button class="big" id="invFromPause">所持品</button><button class="big" id="backTitle">タイトルへ戻る</button>`);
 
   $('resume').onclick=()=>{
    hidePanel();
-   setRunning(false);
+   setPaused(false);
   };
 
   $('invFromPause').onclick=openInventory;
