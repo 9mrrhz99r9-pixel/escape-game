@@ -3,7 +3,7 @@
 
 function createInventory(ctx){
   
-   function investigate(){
+function investigate(){
   const nearObj=ctx.getNearObj();
   if(!nearObj)return;
 
@@ -66,11 +66,22 @@ function createInventory(ctx){
 
   if(selected<0||!inventory[selected])return;
 
+  const player=ctx.getPlayer();
+  const item=inventory[selected];
+
+  ctx.getFloor().objects.push({
+   x:player.x,
+   y:player.y,
+   type:'drop',
+   checked:false,
+   item
+  });
+
   inventory[selected]=null;
   ctx.setSelected(-1);
-  ctx.toast('アイテムを捨てました');
+  ctx.toast('アイテムを足元に落としました');
   openInventory();
- }
+}
 
  function openInventory(){
   ctx.setPaused(true);
