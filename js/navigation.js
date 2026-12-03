@@ -9,9 +9,15 @@ function createNavigation(options){
   getFloor,
   floorNames,
   setRenderPosition,
-  toast,
-  nearby,
-  getNearStair
+    toast,
+  $,
+  nearest,
+  getHidden,
+  getSelected,
+  getInventory,
+  setNearObj,
+  setNearLocker,
+  setNearStair
  }=options;
 
  function setFloor(level){
