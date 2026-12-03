@@ -25,9 +25,17 @@ function investigate(){
   }
 
   const it=nearObj.item;
-  inventory[empty]=it;
-  nearObj.item=null;
-  ctx.toast(ctx.itemDefs[it].name+'を入手');
+inventory[empty]=it;
+
+if(nearObj.type==='drop'){
+ const objects=ctx.getFloor().objects;
+ const index=objects.indexOf(nearObj);
+ if(index>=0)objects.splice(index,1);
+}else{
+ nearObj.item=null;
+}
+
+ctx.toast(ctx.itemDefs[it].name+'を入手');
  }
 
  function useSelected(){
