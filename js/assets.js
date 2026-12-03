@@ -54,8 +54,8 @@ function load(key,src){
  };
 
  img.onerror=()=>{
-  console.warn('アセット読み込み失敗:',key,src);
- };
+  delete images[key];
+};
 
  img.src=src;
 }
