@@ -177,7 +177,7 @@ function initMaps(floors){
 
    addObject(f,cx,cy,'shelf');
 
-   if(s.w>5)addObject(f,cx+1,cy,'cabinet');
+   if(s.w>5)addObject(f,cx+2,cy,'cabinet');
    if(s.h>4)addObject(f,cx,cy+1,'desk');
   });
 
