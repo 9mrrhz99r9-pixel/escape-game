@@ -22,11 +22,18 @@ function movePlayer(state){
  const nx=player.x+d.x;
  const ny=player.y+d.y;
 
- if(walkable(floor,nx,ny)){
+ const blockedByShelf=floor.objects.some(o=>
+ o.type==='shelf'&&
+ ny===o.y&&
+ nx>=o.x&&
+ nx<o.x+2
+);
+
+if(walkable(floor,nx,ny)&&!blockedByShelf){
   player.x=nx;
   player.y=ny;
   player.dir=dirs.indexOf(d);
- }
+}
 }
 
 window.GamePlayer={movePlayer};
