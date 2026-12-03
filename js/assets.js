@@ -16,6 +16,7 @@ const assetSizes={
  desk:{width:32,height:32},
  terminal:{width:32,height:32},
  object:{width:32,height:32},
+ sign:{width:64,height:32},
 
  locker:{width:32,height:32},
  stairs:{width:32,height:32},
