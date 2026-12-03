@@ -168,12 +168,13 @@ function createRenderer(ctx,options){
   
   window.GameAssets.draw(
    ctx,'enemy',
-   e.renderX*TILE-ox,e.renderY*TILE-oy,
-   TILE,TILE,
+   e.renderX*TILE-ox-16,
+   e.renderY*TILE-oy-16,
+   64,64,
    (ctx,x,y)=>{
     ctx.fillStyle='#a34d55';
     ctx.beginPath();
-    ctx.arc(x+16,y+16,12,0,Math.PI*2);
+    ctx.arc(x+32,y+32,24,0,Math.PI*2);
     ctx.fill();
    }
   );
