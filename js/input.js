@@ -23,7 +23,8 @@ function createInput(options){
   dropSelected,
   useTerminal,
   getCurrentFloor,
-  getNearObj
+  getNearObj,
+  tapAction
  }=options;
 
  function bind(){
