@@ -91,6 +91,19 @@ function createGameFlow(options){
   toast('AM 8:00 — モール内で脱出に必要な物資を探そう');
  }
 
+ function gameOver(reason){
+  setRunning(false);
+  setHidden(false);
+  showPanel('GAME OVER',`<p>${reason}</p><p>生存時間：${formatTime(getGameSeconds())}</p><button class="big" id="toTitle">タイトルへ戻る</button><button class="big" id="retry">リトライ</button>`);
+  bindEnd(resetGame);
+ }
+
+ function clearGame(){
+  setRunning(false);
+  showPanel('GAME CLEAR',`<p>脱出成功</p><p>クリア時間：${formatTime(getGameSeconds())}</p><button class="big" id="toTitle">タイトルへ戻る</button><button class="big" id="retry">リトライ</button>`);
+  bindEnd(resetGame);
+ }
+
  return {resetGame};
 
 }
