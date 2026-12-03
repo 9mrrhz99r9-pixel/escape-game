@@ -72,9 +72,19 @@ function get(key){
 
 function draw(ctx,key,x,y,w,h,fallback){
  const img=get(key);
+ const size=assetSizes[key];
 
  if(img){
-  ctx.drawImage(img,x,y,w,h);
+  const drawW=size?.width||w;
+  const drawH=size?.height||h;
+
+  ctx.drawImage(
+   img,
+   x+(w-drawW)/2,
+   y+(h-drawH)/2,
+   drawW,
+   drawH
+  );
   return true;
  }
 
