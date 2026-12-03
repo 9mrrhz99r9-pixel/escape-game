@@ -237,6 +237,26 @@ const terminal=window.GameInteractions.createTerminal({
 });
 const useTerminal=terminal.useTerminal;
 
+const tapAction=()=>{
+ if(nearObj){
+  if(currentFloor===0&&nearObj.type==='terminal'){
+   useTerminal();
+  }else{
+   inventoryUI.investigate();
+  }
+  return;
+ }
+
+ if(nearStair){
+  interactFloor();
+  return;
+ }
+
+ if(nearLocker&&!hidden){
+  hideInLocker();
+ }
+};
+
 const draw=renderer.draw;
 
 let pointer=null;
