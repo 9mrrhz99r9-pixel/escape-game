@@ -58,10 +58,21 @@ function createRenderer(ctx,options){
   let py=wy*TILE-oy;
   let t=f.a[wy][wx];
 
-  ctx.fillStyle=t===1?'#52616a':t===2?'#0b171d':'#29383e';
-  ctx.fillRect(px,py,TILE,TILE);
-  ctx.strokeStyle='rgba(170,195,201,.08)';
-  ctx.strokeRect(px,py,TILE,TILE);
+  
+  const assetKey=t===1?'wall':t===2?'atrium':'floor';
+
+  window.GameAssets.draw(
+   ctx,
+   assetKey,
+   px,py,TILE,TILE,
+   (ctx,x,y,w,h)=>{
+    ctx.fillStyle=t===1?'#52616a':t===2?'#0b171d':'#29383e';
+    ctx.fillRect(x,y,w,h);
+    ctx.strokeStyle='rgba(170,195,201,.08)';
+    ctx.strokeRect(x,y,w,h);
+   }
+  );
+
  }
 
   // 店舗・施設
