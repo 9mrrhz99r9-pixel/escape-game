@@ -77,10 +77,24 @@ function createRenderer(ctx,options){
 
   // 店舗・施設
  f.stores.forEach(s=>{
-  let px=s.x*TILE-ox,py=s.y*TILE-oy;
-  ctx.fillStyle='#b8c8c4';
-  ctx.font='10px sans-serif';
-  ctx.fillText(s.name,px,py+10);
+  const px=s.x*TILE-ox;
+  const py=s.y*TILE-oy;
+
+  window.GameAssets.draw(
+   ctx,
+   'sign',
+   px,py,64,32,
+   (ctx,x,y)=>{
+    ctx.fillStyle='#b8c8c4';
+    ctx.fillRect(x,y,64,32);
+
+    ctx.fillStyle='#23343b';
+    ctx.font='10px sans-serif';
+    ctx.textAlign='center';
+    ctx.fillText(s.name,x+32,y+19);
+    ctx.textAlign='left';
+   }
+  );
  });
 
  f.objects.forEach(o=>{
