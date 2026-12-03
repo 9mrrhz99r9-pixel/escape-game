@@ -105,6 +105,8 @@ function validateAssets(){
 }
 
 function loadAll(){
+ validateAssets();
+
  Object.entries(assetList).forEach(([key,src])=>{
   load(key,src);
  });
