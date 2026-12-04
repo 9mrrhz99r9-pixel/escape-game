@@ -9,6 +9,7 @@ function createRenderer(ctx,options){
   dirs,
   getFloor,
   getPlayer,
+  getMoveDir,
   getEnemies,
   getCurrentFloor,
   isPaused,
