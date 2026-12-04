@@ -43,6 +43,7 @@ const renderer=window.GameRender.createRenderer(ctx,{
  dirs,
  getFloor,
  getPlayer:()=>player,
+ getMoveDir:()=>moveDir,
  getEnemies:()=>enemies,
  getCurrentFloor:()=>currentFloor,
  isPaused:()=>paused,
