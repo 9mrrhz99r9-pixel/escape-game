@@ -232,7 +232,7 @@ f.stores.forEach(s=>{
    playerAnimTime+=dt;
 
    while(playerAnimTime>=0.10){
-  playerAnimTime-=0.14;
+  playerAnimTime-=0.10;
   playerFrame=(playerFrame+1)%4;
 }
   }else{
