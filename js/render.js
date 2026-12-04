@@ -20,6 +20,9 @@ function createRenderer(ctx,options){
 
  let lastDrawTime=performance.now();
 
+ let playerAnimTime=0;
+ let playerFrame=0;
+
  function draw(){
  const now=performance.now();
  const dt=Math.min((now-lastDrawTime)/1000,0.05);
@@ -42,7 +45,7 @@ function createRenderer(ctx,options){
 
  const player=getPlayer();
 
-  const playerStep=5*dt;
+ const playerStep=5*dt;
  renderPosition.x+=Math.sign(player.x-renderPosition.x)*Math.min(Math.abs(player.x-renderPosition.x),playerStep);
  renderPosition.y+=Math.sign(player.y-renderPosition.y)*Math.min(Math.abs(player.y-renderPosition.y),playerStep);
 
@@ -173,29 +176,53 @@ f.stores.forEach(s=>{
  });
 
 
+ 
  getEnemies().filter(e=>e.floor===getCurrentFloor()).forEach(e=>{
   if(!isPaused()){
-  const enemyStep=3.333*dt;
-   e.renderX+=Math.sign(e.x-e.renderX)*Math.min(Math.abs(e.x-e.renderX),enemyStep);
-   e.renderY+=Math.sign(e.y-e.renderY)*Math.min(Math.abs(e.y-e.renderY),enemyStep);
+   const enemyStep=3.333*dt;
+
+   e.renderX+=Math.sign(e.x-e.renderX)*
+    Math.min(Math.abs(e.x-e.renderX),enemyStep);
+
+   e.renderY+=Math.sign(e.y-e.renderY)*
+    Math.min(Math.abs(e.y-e.renderY),enemyStep);
   }
-  
-  window.GameAssets.draw(
-   ctx,'enemy',
-   e.renderX*TILE-ox-16,
-   e.renderY*TILE-oy-16,
-   64,64,
-   (ctx,x,y)=>{
+
+  const moving=
+   Math.abs(e.x-e.renderX)>0.05||
+   Math.abs(e.y-e.renderY)>0.05;
+
+  if(!isPaused()&&moving){
+   e.animTime=(e.animTime||0)+dt;
+
+   if(e.animTime>=0.14){
+    e.animTime=0;
+    e.animFrame=((e.animFrame||0)+1)%4;
+   }
+  }else{
+   e.animFrame=0;
+   e.animTime=0;
+  }
+
+  const direction=dirs[e.dir]?.n||'down';
+
+  window.GameAssets.drawSprite(
+   ctx,
+   'enemy1',
+   e.animFrame||0,
+   direction,
+   e.renderX*TILE-ox-32,
+   e.renderY*TILE-oy-64,
+   64,96,
+   (ctx,x,y,w,h)=>{
     ctx.fillStyle='#a34d55';
     ctx.beginPath();
-    ctx.arc(x+32,y+32,24,0,Math.PI*2);
+    ctx.arc(x+w/2,y+h/2,24,0,Math.PI*2);
     ctx.fill();
    }
   );
-
  });
 
- 
  if(!isHidden()){
   window.GameAssets.draw(
    ctx,'player',
