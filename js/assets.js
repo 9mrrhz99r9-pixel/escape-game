@@ -208,6 +208,41 @@ function draw(ctx,key,x,y,w,h,fallback){
  return false;
 }
 
+
+function drawSprite(ctx,key,frame,direction,x,y,w,h,fallback){
+ const img=get(key);
+ const sheet=spriteSheets[key];
+
+ if(img&&sheet){
+  const row=sheet.directionRows[direction];
+
+  if(row===undefined){
+   if(fallback)fallback(ctx,x,y,w,h);
+   return false;
+  }
+
+  const col=((frame%sheet.columns)+sheet.columns)%sheet.columns;
+
+  ctx.save();
+  ctx.imageSmoothingEnabled=false;
+
+  ctx.drawImage(
+   img,
+   col*sheet.frameWidth,
+   row*sheet.frameHeight,
+   sheet.frameWidth,
+   sheet.frameHeight,
+   x,y,w,h
+  );
+
+  ctx.restore();
+  return true;
+ }
+
+ if(fallback)fallback(ctx,x,y,w,h);
+ return false;
+}
+
 window.GameAssets={
  load,
  loadAll,
