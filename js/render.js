@@ -223,28 +223,41 @@ f.stores.forEach(s=>{
   );
  });
 
+ 
  if(!isHidden()){
-  window.GameAssets.draw(
-   ctx,'player',
-   renderPosition.x*TILE-ox,
-   renderPosition.y*TILE-oy,
-   TILE,TILE,
-   (ctx,x,y)=>{
+  const moving=
+   Math.abs(player.x-renderPosition.x)>0.05||
+   Math.abs(player.y-renderPosition.y)>0.05;
+
+  if(!isPaused()&&moving){
+   playerAnimTime+=dt;
+
+   if(playerAnimTime>=0.14){
+    playerAnimTime=0;
+    playerFrame=(playerFrame+1)%4;
+   }
+  }else{
+   playerFrame=0;
+   playerAnimTime=0;
+  }
+
+  const direction=dirs[player.dir]?.n||'down';
+
+  window.GameAssets.drawSprite(
+   ctx,
+   'player',
+   playerFrame,
+   direction,
+   renderPosition.x*TILE-ox-48,
+   renderPosition.y*TILE-oy-32,
+   96,64,
+   (ctx,x,y,w,h)=>{
     ctx.fillStyle='#8bd3c7';
     ctx.beginPath();
-    ctx.arc(x+16,y+16,10,0,Math.PI*2);
+    ctx.arc(x+w/2,y+h/2,10,0,Math.PI*2);
     ctx.fill();
    }
   );
-
-  let d=dirs[player.dir];
-
-  ctx.strokeStyle='#14262c';
-  ctx.lineWidth=3;
-  ctx.beginPath();
-  ctx.moveTo(renderPosition.x*TILE-ox+16,renderPosition.y*TILE-oy+16);
-  ctx.lineTo(renderPosition.x*TILE-ox+16+d.x*9,renderPosition.y*TILE-oy+16+d.y*9);
-  ctx.stroke();
  }
 
  if(getCurrentFloor()===1){
