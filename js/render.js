@@ -231,8 +231,8 @@ f.stores.forEach(s=>{
   if(!isPaused()&&moving){
    playerAnimTime+=dt;
 
-   while(playerAnimTime>=0.10){
-  playerAnimTime-=0.10;
+   while(playerAnimTime>=0.16){
+  playerAnimTime-=0.16;
   playerFrame=(playerFrame+1)%4;
 }
   }else{
