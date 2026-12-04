@@ -35,17 +35,18 @@ const assetSizes={
 
 const spriteSheets={
  player:{
-  frameWidth:384,
+  frameWidth:256,
   frameHeight:256,
   columns:4,
   rows:4,
+  offsetX:256,
   directionRows:{
    up:1,
    right:3,
    down:0,
    left:2
   }
- },
+},
  enemy1:{
   frameWidth:256,
   frameHeight:384,
@@ -228,7 +229,7 @@ function drawSprite(ctx,key,frame,direction,x,y,w,h,fallback){
 
   ctx.drawImage(
    img,
-   col*sheet.frameWidth,
+   (sheet.offsetX||0)+col*sheet.frameWidth,
    row*sheet.frameHeight,
    sheet.frameWidth,
    sheet.frameHeight,
