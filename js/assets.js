@@ -32,6 +32,35 @@ const assetSizes={
  part3:{width:32,height:32}
 };
 
+
+const spriteSheets={
+ player:{
+  frameWidth:384,
+  frameHeight:256,
+  columns:4,
+  rows:4,
+  directionRows:{
+   up:1,
+   right:3,
+   down:0,
+   left:2
+  }
+ },
+ enemy1:{
+  frameWidth:256,
+  frameHeight:384,
+  columns:4,
+  rows:4,
+  directionRows:{
+   up:0,
+   right:3,
+   down:2,
+   left:1
+  }
+ }
+};
+
+
 const assetList={
  floor:'assets/reference/floor.PNG',
  wall:'assets/wall.png',
@@ -184,6 +213,7 @@ window.GameAssets={
  loadAll,
  get,
  draw,
+ drawSprite,
  TILE_SIZE,
  assetSizes,
  assetGroups
