@@ -188,9 +188,7 @@ f.stores.forEach(s=>{
     Math.min(Math.abs(e.y-e.renderY),enemyStep);
   }
 
-  const moving=
-   Math.abs(e.x-e.renderX)>0.05||
-   Math.abs(e.y-e.renderY)>0.05;
+  const moving=!!getMoveDir();
 
   if(!isPaused()&&moving){
    e.animTime=(e.animTime||0)+dt;
@@ -232,7 +230,7 @@ f.stores.forEach(s=>{
   if(!isPaused()&&moving){
    playerAnimTime+=dt;
 
-   while(playerAnimTime>=0.14){
+   while(playerAnimTime>=0.10){
   playerAnimTime-=0.14;
   playerFrame=(playerFrame+1)%4;
 }
