@@ -48,7 +48,7 @@ const assetList={
  stairs:'assets/stairs.png',
 
  enemy:'assets/enemy.png',
- player:'assets/player.png',
+ player:'assets/player.PNG',
 
   food:'assets/food.png',
  water:'assets/water.png',
