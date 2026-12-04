@@ -35,11 +35,11 @@ const assetSizes={
 
 const spriteSheets={
  player:{
-  frameWidth:256,
+  frameWidth:240,
   frameHeight:256,
   columns:4,
   rows:4,
-  offsetX:256,
+  offsetX:300,
   directionRows:{
    up:1,
    right:3,
