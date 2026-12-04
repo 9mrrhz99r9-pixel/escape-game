@@ -53,11 +53,11 @@ const spriteSheets={
   rows:4,
   directionRows:{
    up:0,
-   right:3,
+   right:1,
    down:2,
-   left:1
+   left:3
   }
- }
+}
 };
 
 
