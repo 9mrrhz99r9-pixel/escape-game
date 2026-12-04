@@ -248,9 +248,9 @@ f.stores.forEach(s=>{
    'player',
    playerFrame,
    direction,
-   renderPosition.x*TILE-ox-16,
-   renderPosition.y*TILE-oy-32,
-   64,64,
+   renderPosition.x*TILE-ox-24,
+   renderPosition.y*TILE-oy-19,
+   48,51,
    (ctx,x,y,w,h)=>{
     ctx.fillStyle='#8bd3c7';
     ctx.beginPath();
