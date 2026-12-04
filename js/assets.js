@@ -21,7 +21,7 @@ const assetSizes={
  locker:{width:32,height:32},
  stairs:{width:32,height:32},
 
- enemy:{width:64,height:64},
+ enemy1:{width:64,height:64},
  player:{width:32,height:32},
 
   food:{width:32,height:32},
@@ -47,7 +47,7 @@ const assetList={
  locker:'assets/locker.png',
  stairs:'assets/stairs.png',
 
- enemy:'assets/enemy.png',
+ enemy1:'assets/enemy1.PNG',
  player:'assets/player.PNG',
 
   food:'assets/food.png',
@@ -83,8 +83,8 @@ const assetGroups={
 
  characters:[
   'player',
-  'enemy'
- ],
+  'enemy1'
+],
 
   items:[
   'food',
