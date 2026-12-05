@@ -245,7 +245,7 @@ f.stores.forEach(s=>{
    'player',
    playerFrame,
    direction,
-   renderPosition.x*TILE-ox-24,
+   renderPosition.x*TILE-ox-20,
    renderPosition.y*TILE-oy-19,
    48,51,
    (ctx,x,y,w,h)=>{
