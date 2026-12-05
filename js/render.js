@@ -224,9 +224,7 @@ f.stores.forEach(s=>{
 
  
  if(!isHidden()){
-  const moving=
-   Math.abs(player.x-renderPosition.x)>0.05||
-   Math.abs(player.y-renderPosition.y)>0.05;
+  const moving=!!getMoveDir();
 
   if(!isPaused()&&moving){
    playerAnimTime+=dt;
